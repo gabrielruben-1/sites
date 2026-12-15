@@ -1,0 +1,75 @@
+[
+ {
+  "slug": "nuroof-and-construction",
+  "trade": "roof",
+  "name": "NuRoof & Construction",
+  "short": "NuRoof",
+  "kind": "roofing contractor",
+  "city": "Tulsa, OK",
+  "headline": "We've got you covered, no matter the job.",
+  "sub": "Roof repair, replacement and storm damage for homes and businesses across northeastern Oklahoma, with free inspections and help with your insurance claim.",
+  "rating": "Rated 4.9 by 417 Google reviewers",
+  "phone": "(918) 271-7999",
+  "addr": "10302A E 46th Pl, Tulsa, OK 74146",
+  "hours": "Mon to Fri 8am to 5pm \u00b7 crews work 7 days",
+  "ink": "#1c232b",
+  "brand": "#b3261e",
+  "sig": "#f5b700",
+  "services": [
+   [
+    "Roof replacement",
+    "Asphalt, metal, tile, wood and slate roofs, installed by licensed crews."
+   ],
+   [
+    "Roof repair & leaks",
+    "Emergency leak repair and fixes before the next storm."
+   ],
+   [
+    "Storm damage & insurance",
+    "We inspect the damage and meet your adjuster with you."
+   ],
+   [
+    "Commercial roofing",
+    "TPO, PVC, EPDM, modified bitumen and roof coatings."
+   ],
+   [
+    "Free inspections",
+    "Free written estimates and inspections, no pressure."
+   ],
+   [
+    "Financing",
+    "Financing available through Lyon Financial."
+   ]
+  ],
+  "why": [
+   [
+    "10+ years",
+    "Serving Tulsa for more than a decade"
+   ],
+   [
+    "2 offices",
+    "Tulsa and Oklahoma City"
+   ],
+   [
+    "Owner-led",
+    "Owned by Cassidy Benner"
+   ],
+   [
+    "Clean sites",
+    "We leave every job site clean"
+   ]
+  ],
+  "towns": [
+   "Tulsa",
+   "Broken Arrow",
+   "Owasso",
+   "Bixby",
+   "Jenks",
+   "Sand Springs",
+   "Glenpool",
+   "Sapulpa",
+   "Claremore",
+   "Coweta"
+  ]
+ }
+]
