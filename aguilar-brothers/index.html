@@ -1,38 +1,88 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aguilar Brothers Lawn &amp; Landscape</title>
-<meta name="claude:search" content="Website concept for Aguilar Brothers Lawn &amp; Landscape, a lawn and landscaping company in Tulsa, OK. A one-page site with services, service area and a call-to-action to call for a free estimate. Illustrated hero, bold colors, works on phones.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<title>Aguilar Brothers Lawn &amp; Landscape | Lawn and landscaping company in Tulsa, OK</title>
+<meta name="description" content="Lawn care, landscaping, tree work and drainage for Tulsa homes. Locally owned, fully insured, and quick to get you a free estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1779636489740-6077a4198be6?auto=format&fit=crop&w=2000&q=70">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1412);--ink:light-dark(#13201b,#eef3f0);--soft:light-dark(#edf6f0,#18211d);--a:#1f7a4d;--a2:#0f2e22;--x:#ff9f1c;--sky:light-dark(#d6ecf5,#1b2a3a);--sun:#ff9f1c;--hill:#77b06b;--wall:#e5d5bc;--glass:#bfe3f5}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.logo{font-family:'Outfit',sans-serif;line-height:1.05;margin:0}a{color:inherit}.w{max-width:1240px;margin:auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--x);color:#111;font-weight:700;text-decoration:none}
-.btn.o{background:transparent;border:2px solid currentColor;color:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--ink:#0f2e22;--brand:#1f7a4d;--sig:#ff9f1c;--paper:#ffffff;--stone:#eef0f2;--text:#1d2228;--mute:#5b6470}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);background:var(--paper);font:17px/1.6 'Public Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.sign b,.facts b{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;letter-spacing:.2px;line-height:.95;margin:0}
+a{color:inherit}.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:6px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn.sig{background:var(--sig);color:#14171a}.btn.line{border-color:#ffffffb3;color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+nav{position:absolute;inset:0 0 auto;z-index:5;color:#fff}
+nav .w{display:flex;align-items:center;gap:28px;min-height:84px}
+.brand{font-size:30px;text-transform:uppercase;margin-right:auto}
+nav .links{display:flex;gap:26px;font-weight:600;font-size:15px}nav .links a{text-decoration:none;opacity:.9}
+nav .btn{min-height:44px;font-size:15px;padding:0 18px}
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff;background:var(--ink) center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--ink) 8%,color-mix(in srgb,var(--ink) 70%,transparent) 45%,transparent 80%),linear-gradient(0deg,color-mix(in srgb,var(--ink) 85%,transparent),transparent 45%)}
+.hero .w{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:48px;align-items:end;padding-top:140px;padding-bottom:64px}
+.hero h1{font-size:clamp(54px,8.2vw,112px);text-transform:uppercase;max-width:9.5em}
+.hero p{font-size:19px;max-width:32em;margin:22px 0 30px;color:#ffffffe0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.sign{background:var(--sig);color:#14171a;padding:26px 28px 24px;border-radius:4px;box-shadow:0 30px 60px -20px #0009;transform:rotate(-1.2deg)}
+.sign span{display:block;font-weight:700;font-size:15px}
+.sign b{display:block;font-size:clamp(36px,3.9vw,52px);margin:6px 0 10px;white-space:nowrap}
+.sign a{text-decoration:none}.sign small{display:block;font-size:14px;line-height:1.45}
+.facts{background:var(--brand);color:#fff}
+.facts .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px;padding-top:30px;padding-bottom:30px}
+.facts b{display:block;font-size:34px;text-transform:uppercase}.facts span{font-size:15px;opacity:.9}
+section{padding:96px 0}
+h2{font-size:clamp(40px,5vw,64px);text-transform:uppercase;color:var(--ink)}
+.lede{color:var(--mute);max-width:30em;margin:16px 0 0}
+.svc .w{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:64px}
+.svc .head{position:sticky;top:32px;align-self:start}
+.svc ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:22px 0;border-bottom:1px solid #d5d9de}
+.svc h3{font-size:27px;text-transform:uppercase;color:var(--ink)}.svc li p{margin:0;color:var(--mute)}
+.gal{padding:0}.gal .w{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.gal img{width:100%;height:440px;object-fit:cover;border-radius:4px;display:block;background:var(--stone)}
+.how{background:var(--stone)}
+.how ol{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.how li{counter-increment:s;background:#fff;padding:30px;border-radius:4px;border-top:6px solid var(--brand)}
+.how li:before{content:counter(s);display:block;font:800 56px/1 'Barlow Condensed',sans-serif;color:var(--brand);margin-bottom:10px}
+.how h3{font-size:28px;text-transform:uppercase;color:var(--ink);margin-bottom:8px}.how p{margin:0;color:var(--mute)}
+.area{background:var(--ink);color:#fff}.area h2{color:#fff}
+.area .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.towns li{border:1px solid #ffffff59;padding:9px 16px;border-radius:99px;font-weight:600}
+.area .lede{color:#ffffffc7}
+.contact .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.contact dl{margin:28px 0 0;display:grid;gap:18px}.contact dt{font-weight:700;color:var(--ink)}.contact dd{margin:2px 0 0;color:var(--mute)}
+.contact dd a{color:var(--ink);font-weight:700;font-size:22px;text-decoration:none}
+form{background:var(--stone);padding:32px;border-radius:4px;display:grid;gap:14px;border-top:6px solid var(--sig)}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;padding:13px 14px;border:1px solid #c9ced4;border-radius:4px;background:#fff;width:100%}
+form .btn{background:var(--ink);color:#fff;justify-self:start}#ok{font-weight:700;color:var(--ink)}
+footer{border-top:1px solid #d5d9de;padding:28px 0 100px;font-size:14px;color:var(--mute)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.callbar{display:none}
+@media(max-width:900px){
+ nav .links{display:none}.brand{font-size:24px}
+ .hero .w,.svc .w,.area .w,.contact .w{grid-template-columns:1fr;gap:36px}
+ .sign{transform:none}.svc .head{position:static}.svc li{grid-template-columns:1fr;gap:6px}
+ .gal .w{grid-template-columns:1fr}.gal img{height:280px}.how ol{grid-template-columns:1fr}section{padding:72px 0}
+ .callbar{display:flex;position:fixed;inset:auto 12px 12px;z-index:9;min-height:56px;border-radius:8px;background:var(--sig);color:#14171a;font-weight:800;font-size:18px;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 12px 30px -8px #0008}
+ nav .btn{display:none}
+}
 </style></head><body>
-<style>nav{background:var(--a2);color:#fff}nav .w{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:68px;flex-wrap:wrap}.logo{font-size:22px;font-weight:800}nav .links{display:flex;gap:20px;flex-wrap:wrap;font-weight:600}nav .links a{text-decoration:none}</style>
-<nav><div class="w"><span class="logo">Aguilar Brothers Lawn &amp; Landscape</span><span class="links"><a href="#services">Services</a><a href="#area">Service area</a><a href="#contact">Contact</a></span><a class="btn" href="tel:9189865824">(918) 986-5824</a></div></nav>
-<style>.hero{background:var(--a2);color:#fff;padding:40px 0 56px}.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}.hero h1{font-size:clamp(36px,5.4vw,58px);font-weight:800}.hero p{font-size:18px;opacity:.9;max-width:34em}.hero svg{width:100%;height:auto;border-radius:18px;display:block}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.rate{margin-top:18px;font-weight:600}@media(max-width:820px){.hero .w{grid-template-columns:1fr}}</style>
-<header class="hero"><div class="w"><div><h1>Thoughtful landscaping. Lasting impressions.</h1><p>Lawn care, landscaping, tree work and drainage for Tulsa homes. Locally owned, fully insured, and quick to get you a free estimate.</p><div class="cta"><a class="btn" href="#contact">Get a free estimate</a><a class="btn o" href="tel:9189865824">Call (918) 986-5824</a></div><div class="rate">Rated 4.9 by 107 Google reviewers</div></div><svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Landscaped backyard">
-<rect width="600" height="420" fill="var(--sky)"/><circle cx="110" cy="85" r="40" fill="var(--sun)"/>
-<path d="M0 250 Q200 200 400 235 T600 220 V420 H0Z" fill="var(--hill)"/>
-<path d="M0 300 Q300 270 600 300 V420 H0Z" fill="var(--a)"/>
-<path d="M220 420 Q300 330 380 300 L410 305 Q340 340 290 420Z" fill="var(--wall)"/>
-<g fill="var(--a2)"><circle cx="90" cy="275" r="38"/><circle cx="135" cy="262" r="30"/><circle cx="500" cy="270" r="42"/><circle cx="545" cy="282" r="28"/></g>
-<rect x="455" y="275" width="8" height="40" fill="#5a3b22"/><circle cx="459" cy="240" r="40" fill="var(--a2)"/>
-<g fill="var(--sun)"><circle cx="170" cy="330" r="7"/><circle cx="190" cy="345" r="6"/><circle cx="420" cy="340" r="7"/><circle cx="440" cy="352" r="6"/><circle cx="150" cy="352" r="5"/></g>
-<rect x="300" y="250" width="4" height="30" fill="#333"/><circle cx="302" cy="246" r="7" fill="var(--sun)" opacity=".9"/>
-</svg></div></header>
-<style>.sec{padding:64px 0}.sec h2{font-size:clamp(30px,4vw,42px);margin-bottom:28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}.card{background:var(--soft);border-radius:14px;padding:22px}.card h3{font-size:21px;margin-bottom:8px}.card p{margin:0;opacity:.85}</style>
-<section class="sec" id="services"><div class="w"><h2>What we do</h2><div class="grid"><div class="card"><h3>Weekly lawn mowing</h3><p>Reliable weekly cuts that keep your yard looking its best.</p></div><div class="card"><h3>Landscaping &amp; mulching</h3><p>Clean beds, fresh mulch and planting that lasts.</p></div><div class="card"><h3>Tree trimming &amp; removal</h3><p>Pruning, trimming and safe removal of problem trees.</p></div><div class="card"><h3>Sod installation</h3><p>New sod laid right for a full, even lawn.</p></div><div class="card"><h3>Retaining walls &amp; stone</h3><p>Stone installation and retaining walls built to hold.</p></div><div class="card"><h3>French drains</h3><p>Drainage that keeps water away from your home.</p></div><div class="card"><h3>Yard &amp; leaf cleanup</h3><p>Seasonal cleanups so you don&#x27;t have to.</p></div><div class="card"><h3>Christmas lights</h3><p>Holiday light rental and installation.</p></div></div></div></section>
-<style>.why{background:var(--a);color:#fff}.why .grid{gap:28px}.why b{display:block;font-family:'Outfit',sans-serif;font-size:40px;line-height:1}</style>
-<section class="sec why"><div class="w"><h2>Why Aguilar Brothers</h2><div class="grid"><div><b>Local</b>Locally owned, serving the Tulsa area</div><div><b>Insured</b>Fully insured on every job</div><div><b>Fast</b>Quick responses and free estimates</div><div><b>7 days</b>Open every day of the week</div></div></div></section>
-<style>.area{display:flex;flex-wrap:wrap;gap:10px}.area span{background:var(--soft);padding:10px 16px;border-radius:99px;font-weight:600}</style>
-<section class="sec" id="area"><div class="w"><h2>Proudly serving</h2><div class="area"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span></div></div></section>
-<style>.contact{background:var(--a2);color:#fff}.contact .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}form{display:grid;gap:12px}input,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:0;width:100%}form .btn{border:0;cursor:pointer;justify-self:start}#ok{font-weight:700}@media(max-width:820px){.contact .w{grid-template-columns:1fr}}</style>
-<section class="sec contact" id="contact"><div class="w"><div><h2>Free estimate, fast.</h2><p style="font-size:18px">Call or text <b>(918) 986-5824</b><br>Tulsa, Oklahoma<br>Mon to Fri 8am to 6:30pm, Sat 8am to 5pm, Sun 10am to 3:30pm</p></div>
-<form id="f"><input placeholder="Your name" aria-label="Your name" required><input placeholder="Phone or email" aria-label="Phone or email" required><textarea rows="4" placeholder="What do you need help with?" aria-label="Project details"></textarea><button class="btn" type="submit">Request my estimate</button><div id="ok" role="status"></div></form></div></section>
-<footer style="padding:24px 0;font-size:14px;opacity:.75"><div class="w">&copy; 2027 Aguilar Brothers Lawn &amp; Landscape · Tulsa, OK · Website concept by Gabriel Ruben</div></footer>
-<script>{document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks! We will get back to you shortly.';});}</script>
+<nav><div class="w"><span class="brand">Aguilar Brothers Lawn &amp; Landscape</span><span class="links"><a href="#services">Services</a><a href="#area">Service area</a><a href="#contact">Contact</a></span><a class="btn sig" href="tel:9189865824">(918) 986-5824</a></div></nav>
+<header class="hero" style="background-image:url('https://images.unsplash.com/photo-1779636489740-6077a4198be6?auto=format&fit=crop&w=2000&q=70')"><div class="w">
+<div><h1>Thoughtful landscaping. Lasting impressions.</h1><p>Lawn care, landscaping, tree work and drainage for Tulsa homes. Locally owned, fully insured, and quick to get you a free estimate.</p><div class="cta"><a class="btn sig" href="#contact">Get a free estimate</a><a class="btn line" href="tel:9189865824">Call (918) 986-5824</a></div></div>
+<div class="sign"><span>Call for a free estimate</span><b><a href="tel:9189865824">(918) 986-5824</a></b><small>Mon to Fri 8am to 6:30pm, Sat 8am to 5pm, Sun 10am to 3:30pm</small><small>Rated 4.9 by 107 Google reviewers</small></div></div></header>
+<div class="facts"><div class="w"><div><b>Local</b><span>Locally owned, serving the Tulsa area</span></div><div><b>Insured</b><span>Fully insured on every job</span></div><div><b>Fast</b><span>Quick responses and free estimates</span></div><div><b>7 days</b><span>Open every day of the week</span></div></div></div>
+<section class="svc" id="services"><div class="w"><div class="head"><h2>What we do</h2><p class="lede">Everything Aguilar Brothers handles for homes and businesses around Tulsa.</p></div><ul><li><h3>Weekly lawn mowing</h3><p>Reliable weekly cuts that keep your yard looking its best.</p></li><li><h3>Landscaping &amp; mulching</h3><p>Clean beds, fresh mulch and planting that lasts.</p></li><li><h3>Tree trimming &amp; removal</h3><p>Pruning, trimming and safe removal of problem trees.</p></li><li><h3>Sod installation</h3><p>New sod laid right for a full, even lawn.</p></li><li><h3>Retaining walls &amp; stone</h3><p>Stone installation and retaining walls built to hold.</p></li><li><h3>French drains</h3><p>Drainage that keeps water away from your home.</p></li><li><h3>Yard &amp; leaf cleanup</h3><p>Seasonal cleanups so you don&#x27;t have to.</p></li><li><h3>Christmas lights</h3><p>Holiday light rental and installation.</p></li></ul></div></section>
+<section class="gal" aria-label="Our work"><div class="w"><img src="https://images.unsplash.com/photo-1734303023491-db8037a21f09?auto=format&fit=crop&w=1400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy"></div></section>
+<section class="how"><div class="w"><h2>How it works</h2><ol><li><h3>Call or send a request</h3><p>Tell us what you need. We answer fast.</p></li><li><h3>Get a free estimate</h3><p>We look at the job and give you a clear price.</p></li><li><h3>We get it done</h3><p>Our crew does the work right and cleans up after.</p></li></ol></div></section>
+<section class="area" id="area"><div class="w"><div><h2>Where we work</h2><p class="lede">Based in Tulsa and serving these communities. Not sure if you&#x27;re in our area? Just ask.</p></div><ul class="towns"><li>Tulsa</li><li>Broken Arrow</li><li>Bixby</li><li>Jenks</li><li>Owasso</li></ul></div></section>
+<section class="contact" id="contact"><div class="w"><div><h2>Get your free estimate</h2><p class="lede">Send a quick request and we'll get back to you, or reach us directly.</p><dl><div><dt>Phone</dt><dd><a href="tel:9189865824">(918) 986-5824</a></dd></div><div><dt>Address</dt><dd>Tulsa, Oklahoma</dd></div><div><dt>Hours</dt><dd>Mon to Fri 8am to 6:30pm, Sat 8am to 5pm, Sun 10am to 3:30pm</dd></div></dl></div>
+<form id="f"><label>Your name<input name="n" autocomplete="name" required></label><label>Phone or email<input name="c" required></label><label>What do you need?<textarea name="m" rows="4"></textarea></label><button class="btn" type="submit">Request my estimate</button><div id="ok" role="status"></div></form></div></section>
+<footer><div class="w"><span>&copy; 2027 Aguilar Brothers Lawn &amp; Landscape &middot; Tulsa, OK</span><span>Website concept by Gabriel Ruben &middot; Photos: Unsplash</span></div></footer>
+<a class="callbar" href="tel:9189865824">Call (918) 986-5824</a>
+<script>{document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks, your request is in. We will be in touch shortly.';e.target.reset();});}</script>
 </body></html>
