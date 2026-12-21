@@ -39,7 +39,8 @@ h3{font-size:25px;line-height:1.1}
 .hero .bg{position:absolute;inset:-6% 0 0;z-index:-2;background:url("https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=2000&q=70") center/cover}
 .hero video.bg{width:100%;height:106%;object-fit:cover;inset:-6% 0 0}
 @media (prefers-reduced-motion:no-preference){.hero div.bg{animation:kb 22s ease-in-out infinite alternate}}@keyframes kb{to{transform:scale(1.08) translate(-1%,1%)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 97%,transparent) 0%,color-mix(in srgb,var(--ink) 86%,transparent) 45%,color-mix(in srgb,var(--ink) 30%,transparent) 100%),linear-gradient(0deg,color-mix(in srgb,var(--ink) 92%,transparent),transparent 45%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;--sh:color-mix(in srgb,var(--ink) 45%,#000);background:linear-gradient(90deg,color-mix(in srgb,var(--sh) 88%,transparent) 0%,color-mix(in srgb,var(--sh) 62%,transparent) 42%,color-mix(in srgb,var(--sh) 8%,transparent) 78%),linear-gradient(0deg,color-mix(in srgb,var(--sh) 70%,transparent),transparent 38%)}
+.hero h1,.hero .lede,.where{text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:end;padding:120px 0 64px}
 .where{font:600 15px "Source Sans 3",sans-serif;color:var(--acc);margin-bottom:22px;display:flex;align-items:center;gap:12px;letter-spacing:.02em}
 .where::before{content:"";width:34px;height:2px;background:var(--acc)}
@@ -165,7 +166,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 .awards{background:#fff;padding:46px 0;border-bottom:1px solid #e4e2dc}
 .awards .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
 .awards p{font:600 15px "Source Sans 3",sans-serif;color:var(--mute2);max-width:220px}
-.awards .row{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+.awards .arow{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
 .awards img{height:92px;width:auto;object-fit:contain;filter:saturate(.95)}
 /* spotlight */
 .spot{background:var(--paper2);padding:120px 0}
@@ -185,7 +186,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 
 @media (max-width:960px){
  .top nav{display:none}
- .hero::before{background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 70%,transparent),color-mix(in srgb,var(--ink) 90%,transparent) 40%,color-mix(in srgb,var(--ink) 97%,transparent))}
+ .hero::before{background:linear-gradient(180deg,color-mix(in srgb,var(--sh) 45%,transparent),color-mix(in srgb,var(--sh) 78%,transparent) 45%,color-mix(in srgb,var(--sh) 94%,transparent))}
  .hero .wrap{grid-template-columns:1fr;padding:120px 0 56px}
  .badge{justify-self:start;width:auto;display:flex;align-items:center;gap:18px;padding:18px 22px}
  .badge b{font-size:56px}.badge .stars{margin:0 0 4px}.badge .g{display:none}
@@ -212,7 +213,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <header class="top"><div class="wrap">
 <a class="logo" href="#" aria-label="NuRoof &amp; Construction home"><img class="" src="https://nuroofok.com/wp-content/uploads/w3-webp/uploads/2019/01/NuROOFCONSTRUCTION-1.png.webp" alt="NuRoof &amp; Construction" height="46"></a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
-<a class="tel" href="tel:+19182717999"><span>Call or text</span>(918) 271-7999</a>
+<a class="tel" href="tel:+19182717999"><span>Call us</span>(918) 271-7999</a>
 </div></header>
 <main>
 <section class="hero"><video class="bg" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&amp;fit=crop&amp;w=2000&amp;q=70" aria-hidden="true"><source src="https://videos.pexels.com/video-files/4198817/4198817-hd_1920_1080_24fps.mp4" type="video/mp4"></video><div class="wrap">
@@ -290,7 +291,7 @@ gsap.utils.toArray('.rv').forEach(function(el){gsap.from(el,{y:40,opacity:0,dura
 var sig=document.querySelector('.sig'),steps=gsap.utils.toArray('.stp li'),bar=document.querySelector('.bar i');
 var st=gsap.timeline({paused:true,defaults:{ease:'none'}});
 var T=sig.dataset.trade;
-if(T==='roof'){var rows=gsap.utils.toArray('.row');rows.reverse();st.from(rows,{y:-90,opacity:0,duration:1,stagger:.55,ease:'power2.out'})}
+if(T==='roof'){var rows=gsap.utils.toArray('.scn .row');rows.reverse();st.from(rows,{y:-90,opacity:0,duration:1,stagger:.55,ease:'power2.out'})}
 else if(T==='fence'){st.from('.pk',{scaleY:0,transformOrigin:'50% 100%',duration:1,stagger:.5}).from('.rail',{opacity:0,duration:1},'-=1')}
 else if(T==='lawn'||T==='landscape'){var s=gsap.utils.toArray('.stripe');st.set('.mower',{x:40,y:166});
  s.forEach(function(r,i){var l=i%2==0,y=166+i*31;st.fromTo(r,{scaleX:0,transformOrigin:l?'0 50%':'100% 50%'},{scaleX:1,duration:1},i).fromTo('.mower',{x:l?40:600,y:y,scaleX:l?1:-1},{x:l?600:40,duration:1},i)});
