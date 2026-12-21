@@ -1,0 +1,4 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:6px;font:12px sans-serif;background:#888}h3{margin:6px 0 2px;color:#fff}.g{display:flex;flex-wrap:wrap;gap:4px}.c{position:relative;background:#fff}.c img{height:150px;max-width:260px;object-fit:cover;display:block}.c b{position:absolute;left:2px;top:2px;background:#000;color:#ff0;padding:1px 4px}</style></head><body><script>
+const q=new URLSearchParams(location.search);const keys=(q.get('g')||'').split(',');
+fetch('photos.json?'+Date.now()).then(r=>r.json()).then(P=>{for(const k of keys){if(!P[k])continue;document.body.insertAdjacentHTML('beforeend','<h3>'+k+'</h3><div class="g">'+P[k].map((u,i)=>'<div class="c"><b>'+i+'</b><img src="'+u+'"></div>').join('')+'</div>')}})
+</script></body></html>
