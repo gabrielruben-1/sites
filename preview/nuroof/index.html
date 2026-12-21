@@ -46,19 +46,19 @@ h3{font-size:26px;font-weight:700;line-height:1.1}
 .top .tel span{display:block;font:500 12px "Saira",sans-serif;color:var(--orange);letter-spacing:.04em}
 
 /* hero */
-.hero{position:relative;background:var(--coal);color:#fff;min-height:min(900px,100svh);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero{position:relative;background:var(--coal);color:#fff;min-height:100svh;display:grid;align-items:center;overflow:hidden;isolation:isolate}
 .hero .bg{position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=2000&q=70") center/cover}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,23,25,.96) 0%,rgba(22,23,25,.86) 42%,rgba(22,23,25,.35) 100%),linear-gradient(0deg,rgba(22,23,25,.9),transparent 45%)}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;padding:170px 0 84px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;padding:120px 0 64px}
 .hero .where{font:500 16px "Saira",sans-serif;color:var(--orange);margin-bottom:22px;display:flex;align-items:center;gap:12px}
 .hero .where::before{content:"";width:34px;height:2px;background:var(--orange)}
-.hero h1{font-size:clamp(56px,8.4vw,118px);text-transform:uppercase;max-width:11ch}
+.hero h1{font-size:clamp(52px,min(7vw,11.5vh),108px);text-transform:uppercase;max-width:11ch}
 .hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px #fff}
-.hero p.lede{font-size:20px;color:#cfcec9;max-width:520px;margin:28px 0 36px}
+.hero p.lede{font-size:19px;color:#cfcec9;max-width:520px;margin:22px 0 30px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
 
 /* the rating plate: their riveted badge, used once, big */
-.plate{justify-self:end;width:300px;aspect-ratio:1/1.06;background:linear-gradient(160deg,var(--amber),var(--orange) 45%,var(--orange2));clip-path:var(--hex);color:var(--coal);display:grid;place-content:center;text-align:center;position:relative;text-decoration:none}
+.plate{justify-self:end;align-self:end;width:300px;aspect-ratio:1/1.06;background:linear-gradient(160deg,var(--amber),var(--orange) 45%,var(--orange2));clip-path:var(--hex);color:var(--coal);display:grid;place-content:center;text-align:center;position:relative;text-decoration:none}
 .plate::before,.plate::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--coal);left:22px;top:24%;box-shadow:247px 0 var(--coal),0 calc(300px*.555) var(--coal),247px calc(300px*.555) var(--coal)}
 .plate::after{display:none}
 .plate b{font:800 108px/0.85 "Saira Condensed",sans-serif}
@@ -96,7 +96,7 @@ h3{font-size:26px;font-weight:700;line-height:1.1}
 
 /* storm process */
 .storm{background:var(--coal);color:#fff;padding:120px 0;position:relative;overflow:hidden}
-.storm::after{content:"";position:absolute;right:-120px;top:-80px;width:520px;aspect-ratio:1/1.06;clip-path:var(--hex);background:var(--plate);z-index:0}
+.storm::after{content:"";position:absolute;right:-90px;top:70px;width:380px;aspect-ratio:1/1.06;clip-path:var(--hex);background:#232427;z-index:0}
 .storm .wrap{position:relative;z-index:1}
 .storm .head{max-width:760px;margin-bottom:64px}
 .storm .head p{color:var(--mute);font-size:19px;margin-top:22px;max-width:560px}
@@ -131,7 +131,7 @@ h3{font-size:26px;font-weight:700;line-height:1.1}
 .team .head p{font-size:19px;color:var(--mute2)}
 .crew{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
 .crew figure{text-align:center}
-.crew .ph{aspect-ratio:1/1.08;clip-path:var(--hex);background:var(--steel) center 18%/cover;margin-bottom:18px;transition:transform .3s}
+.crew .ph{aspect-ratio:1/1.08;clip-path:var(--hex);background:var(--steel) center 6%/cover;margin-bottom:18px;transition:transform .3s}
 .crew figure:hover .ph{transform:translateY(-6px)}
 .crew figcaption b{display:block;font:700 22px/1.1 "Saira Condensed",sans-serif;text-transform:uppercase}
 .crew figcaption span{font-size:15px;color:var(--mute2)}
