@@ -223,7 +223,9 @@ h3{font-size:25px;line-height:1.1}
 .stp li::before{counter-increment:s;content:"0" counter(s);grid-row:span 2;font:%(dw)s 30px/1 var(--d),sans-serif;color:var(--acc)}
 .stp h3{font-size:24px}.stp p{color:var(--mute);font-size:16px}
 .bar{height:3px;background:var(--rule);margin-top:20px;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%%;width:100%%;background:var(--acc);transform-origin:left}
-.scn{width:100%%;height:auto}
+.scn{width:100%%;height:auto;position:relative}
+.stage{position:relative;background:radial-gradient(ellipse at 50%% 35%%,color-mix(in srgb,var(--acc) 22%%,var(--plate)) 0%%,var(--plate) 62%%);border-radius:12px;padding:56px 34px 30px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--rule)}
+.stage .num{position:absolute;right:22px;top:-8px;font:%(dw)s 170px/1 var(--d),sans-serif;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 45%%,transparent);pointer-events:none}
 .scn .gnd{stroke:var(--rule);stroke-width:3}
 .scn .wall{fill:#3b3d42}.scn .door{fill:color-mix(in srgb,var(--acc) 70%%,var(--ink))}.scn .win{fill:#ffffff18}
 .scn .deck{fill:#00000040}.scn .edge{fill:none;stroke:var(--acc);stroke-width:5;stroke-linejoin:round}
@@ -362,7 +364,7 @@ else if(T==='hvac'){var o={t:98};st.fromTo('.dial',{strokeDasharray:'100 100',st
 else if(T==='auto'){st.fromTo('.needle',{rotation:-120},{rotation:60,duration:3,ease:'power1.inOut'},0).fromTo('.dial',{strokeDasharray:'100 100',strokeDashoffset:100},{strokeDashoffset:25,duration:3},0)}
 else if(T==='concrete'){st.fromTo('.pour',{attr:{width:0}},{attr:{width:540},duration:3}).fromTo('.joint',{strokeDasharray:'100 100',strokeDashoffset:100},{strokeDashoffset:0,duration:1})}
 else if(T==='paint'){var p=gsap.utils.toArray('.stripe2');p.forEach(function(r,i){st.fromTo(r,{scaleY:0,transformOrigin:'50% 0'},{scaleY:1,duration:1},i).fromTo('.roller',{x:100+i*80,y:94},{y:380,duration:1},i)});st.to('.roller',{opacity:0,duration:.3})}
-function upd(p){st.progress(p);if(bar)bar.style.transform='scaleX('+p+')';var k=Math.min(steps.length-1,Math.floor(p*steps.length*0.999));steps.forEach(function(s,i){s.classList.toggle('on',i<=k)})}
+function upd(p){st.progress(p);if(bar)bar.style.transform='scaleX('+p+')';var k=Math.min(steps.length-1,Math.floor(p*steps.length*0.999));steps.forEach(function(s,i){s.classList.toggle('on',i<=k)});var nb=document.querySelector('.stage .num');if(nb)nb.textContent='0'+(k+1)}
 var mm=gsap.matchMedia();
 mm.add('(min-width:961px)',function(){ScrollTrigger.create({trigger:sig,start:'top top',end:'+=180%',pin:true,scrub:.6,onUpdate:function(s){upd(s.progress)}})});
 mm.add('(max-width:960px)',function(){ScrollTrigger.create({trigger:'.scn',start:'top 85%',end:'bottom 35%',scrub:.6,onUpdate:function(s){upd(s.progress)}})});
@@ -437,15 +439,16 @@ def page(d):
     rating = d.get('rating'); rn = d.get('reviews_n') or 0
     if rating: rating = f'{float(rating):.1f}'
     badge = ''
+    stars = '<div class="stars" aria-hidden="true">★★★★★</div>' if rating and float(rating) >= 4.8 else '<div class="stars" style="font-size:15px;letter-spacing:0">out of 5 stars</div>'
     if rating and rn >= 8:
-        badge = f'<a class="badge" href="#reviews" aria-label="Rated {rating} out of 5 by {rn} Google reviewers">{GOOG}<b><span data-count="{rating}">{rating}</span></b><div><div class="stars" aria-hidden="true">★★★★★</div><small>from {rn} Google reviews</small></div></a>'
+        badge = f'<a class="badge" href="#reviews" aria-label="Rated {rating} out of 5 by {rn} Google reviewers">{GOOG}<b><span data-count="{rating}">{rating}</span></b><div>{stars}<small>from {rn} Google reviews</small></div></a>'
     proof = ''.join(f'<div><b>{fact(b)}</b>{E(s)}</div>' for b, s in d['why'][:4])
     svcs = ''.join(f'<li class="rv"><h3>{E(a)}</h3><p>{E(b)}</p><a href="#contact">Get a quote</a></li>' for a, b in d['services'])
     stp = ''.join(f'<li><h3>{E(a)}</h3><p>{E(b)}</p></li>' for a, b in steps)
     quotes = ''
     if d.get('quotes'):
-        qs = ''.join(f'<figure class="q rv"><div class="st" aria-label="5 stars">★★★★★</div><blockquote>“{E(q)}”</blockquote><cite>{E(n)}<span>{E(c)}</span></cite></figure>' for q, n, c in d['quotes'][:5])
-        score = '' if not (rating and rn >= 8) else f'<div class="score"><b>{rating}</b><span>★★★★★<br>{rn} reviews on Google</span></div>' if rating else ''
+        qs = ''.join(f'<figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“{E(q)}”</blockquote><cite>{E(n)}<span>{E(c)}</span></cite></figure>' for q, n, c in d['quotes'][:5])
+        score = '' if not (rating and rn >= 8) else f'<div class="score"><b>{rating}</b><span>{"★★★★★<br>" if float(rating) >= 4.8 else "out of 5<br>"}{rn} reviews on Google</span></div>' if rating else ''
         quotes = f'<section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What {E(city)}<br>is saying</h2>{score}</div><div class="quotes">{qs}</div></div></section>'
     team = ''
     if d.get('team'):
@@ -489,7 +492,7 @@ def page(d):
 <ul>{svcs}</ul></div></section>
 <section class="sig" id="how" data-trade="{t}"><div class="wrap inner">
 <div><h2>{E(st_t)}</h2><p class="hint">{E(st_s)}</p><ol class="stp">{stp}</ol><div class="bar"><i></i></div></div>
-<div>{scene(t)}</div>
+<div class="stage"><span class="num" aria-hidden="true">01</span>{scene(t)}</div>
 </div></section>
 {quotes}
 {team}
