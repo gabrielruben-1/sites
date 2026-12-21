@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b2b29;--plate:#103f3c;--rule:#1b6863;--acc:#25ad48;--acc2:#2ccf56;--on:#ffffff;--paper:#efeeea;--paper2:#e3e1db;--mute:#a7a6a1;--mute2:#5c5c59;--d:"Archivo"}
+:root{--ink:#0b2545;--plate:#0f315b;--rule:#164887;--acc:#25ad48;--acc2:#2ccf56;--on:#ffffff;--paper:#efeeea;--paper2:#e3e1db;--mute:#a7a6a1;--mute2:#5c5c59;--d:"Archivo"}
 *{box-sizing:border-box;margin:0;padding:0}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font:17px/1.6 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
@@ -37,6 +37,8 @@ h3{font-size:25px;line-height:1.1}
 /* hero */
 .hero{position:relative;background:var(--ink);color:#fff;min-height:100svh;display:grid;align-items:center;overflow:hidden;isolation:isolate}
 .hero .bg{position:absolute;inset:-6% 0 0;z-index:-2;background:url("https://images.unsplash.com/photo-1776860155275-eee24bfb1dee?auto=format&fit=crop&w=2000&q=70") center/cover}
+.hero video.bg{width:100%;height:106%;object-fit:cover;inset:-6% 0 0}
+@media (prefers-reduced-motion:no-preference){.hero div.bg{animation:kb 22s ease-in-out infinite alternate}}@keyframes kb{to{transform:scale(1.08) translate(-1%,1%)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 97%,transparent) 0%,color-mix(in srgb,var(--ink) 86%,transparent) 45%,color-mix(in srgb,var(--ink) 30%,transparent) 100%),linear-gradient(0deg,color-mix(in srgb,var(--ink) 92%,transparent),transparent 45%)}
 .hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:end;padding:120px 0 64px}
 .where{font:600 15px "Source Sans 3",sans-serif;color:var(--acc);margin-bottom:22px;display:flex;align-items:center;gap:12px;letter-spacing:.02em}
@@ -151,6 +153,36 @@ footer{background:color-mix(in srgb,var(--ink) 85%,#000);color:var(--mute);paddi
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 .callbar{display:none}
 .rv{opacity:1}
+/* recent work: horizontal scroll gallery */
+.work{background:var(--paper);padding:110px 0 0;overflow:hidden}
+.work .head2{margin-bottom:40px}
+.track{display:flex;gap:22px;padding:0 max(24px,calc((100vw - 1180px)/2)) 110px;will-change:transform}
+.track figure{flex:0 0 auto;width:min(520px,78vw);aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--paper2);position:relative}
+.track figure:nth-child(3n+2){width:min(380px,62vw);aspect-ratio:3/4}
+.track img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.track figure:hover img{transform:scale(1.05)}
+/* awards */
+.awards{background:#fff;padding:46px 0;border-bottom:1px solid #e4e2dc}
+.awards .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.awards p{font:600 15px "Source Sans 3",sans-serif;color:var(--mute2);max-width:220px}
+.awards .row{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+.awards img{height:92px;width:auto;object-fit:contain;filter:saturate(.95)}
+/* spotlight */
+.spot{background:var(--paper2);padding:120px 0}
+.spot .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.spot .pic{aspect-ratio:4/5;border-radius:12px;background:var(--plate) center 15%/cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.spot .pic.wide{aspect-ratio:4/3}
+.spot blockquote{font:900 clamp(28px,3.2vw,42px)/1.15 var(--d),sans-serif;margin:22px 0}
+.spot .who{font-weight:600}.spot .who span{display:block;font-weight:400;color:var(--mute2)}
+.spot .tag{color:var(--acc2);font-weight:600}
+/* towns marquee */
+.marq{background:var(--ink);color:#fff;overflow:hidden;padding:22px 0;border-top:1px solid var(--rule)}
+.marq .in{display:flex;gap:46px;width:max-content;animation:mq 40s linear infinite;font:900 30px/1 var(--d),sans-serif;}
+.marq .in span::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-left:46px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marq .in{animation:none}}
+@media (max-width:960px){.spot .wrap{grid-template-columns:1fr;gap:36px}.work{padding-top:84px}.track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:84px}.track figure{scroll-snap-align:start}.spot{padding:84px 0}}
+
 @media (max-width:960px){
  .top nav{display:none}
  .hero::before{background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 70%,transparent),color-mix(in srgb,var(--ink) 90%,transparent) 40%,color-mix(in srgb,var(--ink) 97%,transparent))}
@@ -179,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="#" aria-label="Air Solutions home"><img class="chip" src="https://cdn-ilepopp.nitrocdn.com/jxODfZFPHgLXJxtFSEuRwPACscfsWAMk/assets/images/optimized/rev-90efc75/www.callairsolutions.com/wp-content/uploads/2025/06/air-solutions-logo-135x.png" alt="Air Solutions" height="46"></a>
-<nav aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
 <a class="tel" href="tel:+19184176337"><span>Call or text</span>918-417-6337</a>
 </div></header>
 <main>
@@ -190,6 +222,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <div class="ctas"><a class="btn btn-a" href="#contact">Get a free quote</a><a class="btn btn-g" href="tel:+19184176337"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 918-417-6337</a></div></div>
 <a class="badge" href="#reviews" aria-label="Rated 4.8 out of 5 by 2218 Google reviewers"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.66 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.68 3.7 14.55 2.75 12 2.75 6.9 2.75 2.75 6.9 2.75 12S6.9 21.25 12 21.25c5.33 0 8.86-3.75 8.86-9.02 0-.6-.07-1.06-.16-1.53z"/></svg><b><span data-count="4.8">4.8</span></b><div><div class="stars" aria-hidden="true">★★★★★</div><small>from 2218 Google reviews</small></div></a>
 </div></section>
+
 <section class="proof" aria-label="Why Air Solutions"><div class="wrap"><div><b>Since 1997</b>Almost 30 years, family-owned</div><div><b>NATE</b>Certified technicians</div><div><b><span data-count="36">36</span> pros</b>A full local team</div><div><b><span data-count="24">24</span>/7</b>Emergency service any time</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">Locally and family-owned since 1997. NATE-certified technicians, on-time appointments and 24/7 emergency service across the Tulsa area.</p></div>
@@ -199,8 +232,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <div class="stage"><span class="num" aria-hidden="true">01</span><svg class="scn" viewBox="0 0 600 440" role="img" aria-hidden="true"><circle cx="300" cy="220" r="160" class="dialbg"/><circle cx="300" cy="220" r="160" class="dial" pathLength="100"/>
 <text x="300" y="248" class="temp" text-anchor="middle"><tspan class="tnum">72</tspan>°</text><text x="300" y="296" class="tlab" text-anchor="middle">INSIDE</text></svg></div>
 </div></section>
+<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real jobs by our crew, right here around Tulsa.</p></div><div class="track"><figure><img src="https://cdn-ilepopp.nitrocdn.com/jxODfZFPHgLXJxtFSEuRwPACscfsWAMk/assets/images/optimized/rev-90efc75/www.callairsolutions.com/wp-content/uploads/2025/08/truck-image-2-2-1-660x.png" alt="Recent Air Solutions project" loading="lazy"></figure><figure><img src="https://cdn-ilepopp.nitrocdn.com/jxODfZFPHgLXJxtFSEuRwPACscfsWAMk/assets/images/optimized/rev-90efc75/www.callairsolutions.com/wp-content/uploads/2025/08/hvac.jpg" alt="Recent Air Solutions project" loading="lazy"></figure><figure><img src="https://cdn-ilepopp.nitrocdn.com/jxODfZFPHgLXJxtFSEuRwPACscfsWAMk/assets/images/optimized/rev-90efc75/www.callairsolutions.com/wp-content/uploads/2026/06/furnace-repair-1-431x.jpg" alt="Recent Air Solutions project" loading="lazy"></figure><figure><img src="https://cdn-ilepopp.nitrocdn.com/jxODfZFPHgLXJxtFSEuRwPACscfsWAMk/assets/images/optimized/rev-90efc75/www.callairsolutions.com/wp-content/uploads/2026/05/repipe-2-431x.jpg" alt="Recent Air Solutions project" loading="lazy"></figure></div></section>
 <section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What Tulsa<br>is saying</h2><div class="score"><b>4.8</b><span>★★★★★<br>2218 reviews on Google</span></div></div><div class="quotes"><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They never push you into replacing things.”</blockquote><cite>Caressa Romine<span>Furnace replacement</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Both were extremely professional, courteous, and knowledgeable.”</blockquote><cite>alicia maurer<span>HVAC service</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They came out immediately to assess the situation, and they were out first thing the next morning to replace my unit.”</blockquote><cite>Caressa Romine<span>Emergency replacement</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They always give you a repair option, which I also like.”</blockquote><cite>Caressa Romine<span>Repeat customer</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They took great care of everything and made the entire experience easy and stress-free.”</blockquote><cite>alicia maurer<span>HVAC service</span></cite></figure></div></div></section>
+<section class="spot"><div class="wrap"><div class="pic rv wide" style="background-image:url(https://cdn-ilepopp.nitrocdn.com/jxODfZFPHgLXJxtFSEuRwPACscfsWAMk/assets/images/optimized/rev-90efc75/www.callairsolutions.com/wp-content/uploads/2025/08/about-us-650x447.webp)" role="img" aria-label="The Air Solutions team"></div><div class="rv"><span class="tag">Locally owned</span><blockquote>“They never push you into replacing things. They always give you a repair option.”</blockquote><p class="who">Caressa Romine<span>Google review</span></p></div></div></section>
 
+<div class="marq" aria-hidden="true"><div class="in"><span>Tulsa</span><span>Sand Springs</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sapulpa</span><span>Glenpool</span><span>Claremore</span><span>Skiatook</span><span>Tulsa</span><span>Sand Springs</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sapulpa</span><span>Glenpool</span><span>Claremore</span><span>Skiatook</span></div></div>
 <section class="wrap area" style="grid-template-columns:1fr"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Sand Springs</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sapulpa</span><span>Glenpool</span><span>Claremore</span><span>Skiatook</span></div><p class="note">Not sure if we cover you? Just call.</p></div></section>
 <section class="contact" id="contact"><div class="wrap">
 <div><h2 class="rv">Get your<br><span>free quote</span></h2>
@@ -267,6 +303,8 @@ var mm=gsap.matchMedia();
 mm.add('(min-width:961px)',function(){ScrollTrigger.create({trigger:sig,start:'top top',end:'+=180%',pin:true,scrub:.6,onUpdate:function(s){upd(s.progress)}})});
 mm.add('(max-width:960px)',function(){ScrollTrigger.create({trigger:'.scn',start:'top 85%',end:'bottom 35%',scrub:.6,onUpdate:function(s){upd(s.progress)}})});
 upd(0);
+var tr=document.querySelector('.track');
+if(tr)mm.add('(min-width:961px)',function(){var dist=function(){return Math.max(0,tr.scrollWidth-innerWidth)};gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'.work',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:.6,invalidateOnRefresh:true}})});
 })();
 </script>
 </body></html>
