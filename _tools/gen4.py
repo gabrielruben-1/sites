@@ -187,7 +187,7 @@ h3{font-size:25px;line-height:1.1}
 .hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:end;padding:120px 0 64px}
 .where{font:600 15px "Source Sans 3",sans-serif;color:var(--acc);margin-bottom:22px;display:flex;align-items:center;gap:12px;letter-spacing:.02em}
 .where::before{content:"";width:34px;height:2px;background:var(--acc)}
-.hero h1{font-size:clamp(50px,min(6.6vw,11vh),104px);%(tt)s;max-width:12ch}
+.hero h1{font-size:clamp(50px,min(6.6vw,11vh),104px);%(tt)s;max-width:15ch}
 .hero h1 .ln{display:block;overflow:hidden}.hero h1 .ln>span{display:inline-block}
 .hero h1 .ol{color:transparent;-webkit-text-stroke:2px #fff}
 .hero p.lede{font-size:19px;color:#d0cfca;max-width:540px;margin:24px 0 32px}
