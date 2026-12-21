@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NuRoof & Construction | Roofing Contractor in Tulsa, OK</title>
+<meta name="description" content="Roof replacement, repair and storm damage claims across Greater Tulsa. Rated 4.9 by 417 Google reviewers. Free written estimates. Call (918) 271-7999.">
+<link rel="icon" href="https://nuroofok.com/wp-content/uploads/2019/01/cropped-NuRoof-Favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Saira:wght@500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coal:#1c1d1f; --plate:#26272a; --steel:#3a3b3f; --rule:#45464b;
+  --orange:#f0a13a; --orange2:#e5892f; --amber:#f7bd4f;
+  --paper:#ecebe7; --ink:#1c1d1f; --mute:#a9a8a3; --mute2:#5d5d5a;
+  --hex: polygon(50% 0, 100% 16%, 100% 84%, 50% 100%, 0 84%, 0 16%);
+  --plateclip: polygon(0 12%, 50% 0, 100% 12%, 100% 88%, 50% 100%, 0 88%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3,.disp{font-family:"Saira Condensed",sans-serif;font-weight:800;line-height:.95;letter-spacing:-.005em}
+h2{font-size:clamp(40px,5.4vw,68px);text-transform:uppercase}
+h3{font-size:26px;font-weight:700;line-height:1.1}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 "Saira",sans-serif;text-decoration:none;padding:18px 26px;border:0;cursor:pointer;transition:background .2s,color .2s}
+.btn-o{background:var(--orange);color:var(--coal);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.btn-o:hover{background:var(--amber)}
+.btn-g{color:#fff;box-shadow:inset 0 0 0 2px var(--rule)}
+.btn-g:hover{box-shadow:inset 0 0 0 2px var(--orange)}
+.btn svg{width:18px;height:18px}
+
+/* header */
+.top{position:absolute;inset:0 0 auto;z-index:5;padding:22px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.top img{height:46px;width:auto}
+.top nav{display:flex;gap:30px;font:500 15px "Saira",sans-serif;color:#d9d8d3}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--orange)}
+.top .tel{font:700 20px "Saira Condensed",sans-serif;color:#fff;text-decoration:none;letter-spacing:.02em}
+.top .tel span{display:block;font:500 12px "Saira",sans-serif;color:var(--orange);letter-spacing:.04em}
+
+/* hero */
+.hero{position:relative;background:var(--coal);color:#fff;min-height:min(900px,100svh);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1632759145351-1d592919f522?auto=format&fit=crop&w=2000&q=70") center/cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,23,25,.96) 0%,rgba(22,23,25,.86) 42%,rgba(22,23,25,.35) 100%),linear-gradient(0deg,rgba(22,23,25,.9),transparent 45%)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end;padding:170px 0 84px}
+.hero .where{font:500 16px "Saira",sans-serif;color:var(--orange);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.hero .where::before{content:"";width:34px;height:2px;background:var(--orange)}
+.hero h1{font-size:clamp(56px,8.4vw,118px);text-transform:uppercase;max-width:11ch}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px #fff}
+.hero p.lede{font-size:20px;color:#cfcec9;max-width:520px;margin:28px 0 36px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+
+/* the rating plate: their riveted badge, used once, big */
+.plate{justify-self:end;width:300px;aspect-ratio:1/1.06;background:linear-gradient(160deg,var(--amber),var(--orange) 45%,var(--orange2));clip-path:var(--hex);color:var(--coal);display:grid;place-content:center;text-align:center;position:relative;text-decoration:none}
+.plate::before,.plate::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--coal);left:22px;top:24%;box-shadow:247px 0 var(--coal),0 calc(300px*.555) var(--coal),247px calc(300px*.555) var(--coal)}
+.plate::after{display:none}
+.plate b{font:800 108px/0.85 "Saira Condensed",sans-serif}
+.plate .stars{font-size:22px;letter-spacing:4px;margin:10px 0 6px}
+.plate small{font:600 15px/1.3 "Saira",sans-serif;max-width:170px;margin:auto}
+
+/* load sequence: the one orchestrated moment */
+@media (prefers-reduced-motion:no-preference){
+  .hero .bg{animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1,.hero .where,.hero p.lede,.hero .ctas{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero .where{animation-delay:.15s}.hero h1{animation-delay:.25s}.hero p.lede{animation-delay:.45s}.hero .ctas{animation-delay:.6s}
+  .plate{animation:stamp .7s cubic-bezier(.3,1.4,.5,1) .95s both}
+}
+@keyframes settle{from{transform:scale(1.12)}to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes stamp{from{opacity:0;transform:scale(1.35) rotate(-6deg)}to{opacity:1;transform:none}}
+
+/* proof strip */
+.proof{background:var(--orange);color:var(--coal)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.proof div{padding:26px 24px;border-left:1px solid rgba(28,29,31,.22);font:600 16px/1.25 "Saira",sans-serif}
+.proof div:first-child{border-left:0;padding-left:0}
+.proof b{display:block;font:800 34px/1 "Saira Condensed",sans-serif;text-transform:uppercase;margin-bottom:4px}
+
+/* services */
+.svc{padding:120px 0 100px}
+.svc .head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.svc .head p{font-size:19px;color:var(--mute2);max-width:470px}
+.svc ul{list-style:none;border-top:2px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:1fr 1.2fr auto;gap:32px;align-items:center;padding:28px 0;border-bottom:1px solid #cfcdc7}
+.svc li h3{font-size:34px;text-transform:uppercase}
+.svc li p{color:var(--mute2)}
+.svc li a{font:600 15px "Saira",sans-serif;text-decoration:none;white-space:nowrap;border-bottom:2px solid var(--orange);padding-bottom:2px}
+.svc li a:hover{color:var(--orange2)}
+
+/* storm process */
+.storm{background:var(--coal);color:#fff;padding:120px 0;position:relative;overflow:hidden}
+.storm::after{content:"";position:absolute;right:-120px;top:-80px;width:520px;aspect-ratio:1/1.06;clip-path:var(--hex);background:var(--plate);z-index:0}
+.storm .wrap{position:relative;z-index:1}
+.storm .head{max-width:760px;margin-bottom:64px}
+.storm .head p{color:var(--mute);font-size:19px;margin-top:22px;max-width:560px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.steps li{list-style:none;padding:0 28px 0 0;margin-right:28px;border-right:1px solid var(--rule)}
+.steps li:last-child{border:0;margin:0}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-content:center;width:54px;height:58px;clip-path:var(--hex);background:var(--orange);color:var(--coal);font:800 28px "Saira Condensed",sans-serif;margin-bottom:26px}
+.steps h3{margin-bottom:12px;font-size:28px}
+.steps p{color:var(--mute);font-size:16px}
+.storm .cta{margin-top:64px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding-top:40px;border-top:1px solid var(--rule)}
+.storm .cta p{font:600 20px "Saira",sans-serif;margin-right:auto}
+
+/* reviews */
+.rev{padding:120px 0}
+.rev .head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+.rev .score{display:flex;align-items:center;gap:16px;font:600 16px/1.3 "Saira",sans-serif;color:var(--mute2)}
+.rev .score b{font:800 64px/1 "Saira Condensed",sans-serif;color:var(--ink)}
+.quotes{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.q{background:#fff;padding:36px 34px;display:flex;flex-direction:column;gap:22px;border-top:4px solid var(--orange)}
+.q:first-child{background:var(--coal);color:#fff;grid-row:span 2}
+.q:first-child blockquote{font:600 30px/1.25 "Saira",sans-serif}
+.q blockquote{font-size:18px;line-height:1.55}
+.q .st{color:var(--orange2);letter-spacing:3px;font-size:15px}
+.q:first-child .st{color:var(--orange)}
+.q cite{font:600 15px "Saira",sans-serif;font-style:normal;margin-top:auto}
+.q cite span{display:block;font:400 14px "Source Sans 3",sans-serif;color:var(--mute2)}
+.q:first-child cite span{color:var(--mute)}
+
+/* team */
+.team{background:#dfddd7;padding:120px 0}
+.team .head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:60px}
+.team .head p{font-size:19px;color:var(--mute2)}
+.crew{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.crew figure{text-align:center}
+.crew .ph{aspect-ratio:1/1.08;clip-path:var(--hex);background:var(--steel) center 18%/cover;margin-bottom:18px;transition:transform .3s}
+.crew figure:hover .ph{transform:translateY(-6px)}
+.crew figcaption b{display:block;font:700 22px/1.1 "Saira Condensed",sans-serif;text-transform:uppercase}
+.crew figcaption span{font-size:15px;color:var(--mute2)}
+
+/* area + faq */
+.area{padding:120px 0;display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.towns span{font:500 15px "Saira",sans-serif;padding:9px 16px;background:#fff}
+.towns span.home{background:var(--coal);color:var(--orange)}
+.area .note{margin-top:22px;color:var(--mute2)}
+details{border-bottom:1px solid #cfcdc7;padding:22px 0}
+details:first-of-type{border-top:2px solid var(--ink);margin-top:30px}
+summary{font:700 22px/1.2 "Saira Condensed",sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;text-transform:uppercase}
+summary::after{content:"+";color:var(--orange2);font-size:28px;line-height:.8;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:14px;color:var(--mute2)}
+
+/* contact */
+.contact{background:var(--coal);color:#fff;padding:120px 0}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
+.contact h2 span{color:var(--orange)}
+.contact .big{display:block;font:800 clamp(40px,5vw,64px)/1 "Saira Condensed",sans-serif;color:var(--orange);text-decoration:none;margin:30px 0 8px}
+.offices{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;padding-top:30px;border-top:1px solid var(--rule)}
+.offices b{font:600 15px "Saira",sans-serif;color:var(--orange);display:block;margin-bottom:6px}
+.offices p{color:var(--mute);font-size:16px}
+form{background:var(--plate);padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form h3{grid-column:1/-1;font-size:30px;text-transform:uppercase}
+form .full{grid-column:1/-1}
+label{font:500 14px "Saira",sans-serif;color:var(--mute);display:grid;gap:8px}
+input,select,textarea{font:inherit;font-size:16px;color:#fff;background:var(--coal);border:1px solid var(--rule);padding:14px 16px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);outline-offset:-1px;border-color:transparent}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-content:center}
+form .ok{grid-column:1/-1;color:var(--orange);font:600 16px "Saira",sans-serif;display:none}
+
+footer{background:#151618;color:var(--mute);padding:44px 0 110px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer img{height:34px;width:auto}
+
+/* mobile call bar */
+.callbar{display:none}
+
+@media (max-width:960px){
+  .top nav{display:none}
+  .hero .wrap{grid-template-columns:1fr;padding:140px 0 64px}
+  .plate{justify-self:start;width:210px}
+  .plate b{font-size:76px}.plate small{font-size:13px;max-width:130px}.plate .stars{font-size:17px}
+  .plate::before{left:15px;box-shadow:172px 0 var(--coal),0 calc(210px*.555) var(--coal),172px calc(210px*.555) var(--coal)}
+  .proof .wrap{grid-template-columns:1fr 1fr}
+  .proof div:nth-child(3){border-left:0;padding-left:0}
+  .proof div{border-top:1px solid rgba(28,29,31,.22)}
+  .svc .head,.team .head,.area,.contact .wrap{grid-template-columns:1fr;gap:36px}
+  .svc li{grid-template-columns:1fr;gap:8px}
+  .steps{grid-template-columns:1fr 1fr;row-gap:48px}
+  .steps li:nth-child(2){border:0;margin-right:0}
+  .quotes{grid-template-columns:1fr}
+  .q:first-child{grid-row:auto}
+  .crew{grid-template-columns:repeat(3,1fr)}
+  .svc,.storm,.rev,.team,.area,.contact{padding:84px 0}
+  .area{padding-inline:0}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .top img{height:36px}
+  .top .tel{display:none}
+  .hero h1{font-size:54px}
+  .hero p.lede{font-size:18px}
+  .steps{grid-template-columns:1fr}
+  .steps li{border:0;margin:0;padding:0}
+  .crew{grid-template-columns:1fr 1fr}
+  .crew figure:first-child{grid-column:1/-1;width:62%;margin:auto}
+  form{grid-template-columns:1fr;padding:28px}
+  .offices{grid-template-columns:1fr}
+  .q:first-child blockquote{font-size:24px}
+  .callbar{display:flex;position:fixed;inset:auto 0 0;z-index:20;background:var(--coal);padding:10px;gap:10px;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+  .callbar a{flex:1;justify-content:center;padding:15px 10px;font-size:16px}
+  .callbar .btn-o{clip-path:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#"><img src="https://nuroofok.com/wp-content/uploads/w3-webp/uploads/2019/01/NuROOFCONSTRUCTION-1.png.webp" alt="NuRoof & Construction" width="154" height="46"></a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a><a href="#storm">Storm damage</a><a href="#reviews">Reviews</a><a href="#team">Our team</a><a href="#contact">Free estimate</a>
+    </nav>
+    <a class="tel" href="tel:+19182717999"><span>Crews out 7 days a week</span>(918) 271-7999</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="bg" role="img" aria-label="Close-up of a new shingle roof"></div>
+  <div class="wrap">
+    <div>
+      <p class="where">Roofing contractor in Tulsa, Oklahoma</p>
+      <h1>We've got you covered, <em>no matter the job.</em></h1>
+      <p class="lede">Roof replacement, leak repair and storm damage for homes and businesses across northeastern Oklahoma. A free written estimate before any work begins, and help with your insurance claim from start to finish.</p>
+      <div class="ctas">
+        <a class="btn btn-o" href="#contact">Get my free estimate</a>
+        <a class="btn btn-g" href="tel:+19182717999"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (918) 271-7999</a>
+      </div>
+    </div>
+    <a class="plate" href="#reviews" aria-label="Rated 4.9 out of 5 by 417 Google reviewers">
+      <b>4.9</b>
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <small>from 417 Google reviews</small>
+    </a>
+  </div>
+</section>
+
+<section class="proof" aria-label="Why NuRoof">
+  <div class="wrap">
+    <div><b>10+ years</b>Locally owned in Tulsa</div>
+    <div><b>7 days</b>Crews and emergency leak repair</div>
+    <div><b>$0</b>Inspections and written estimates</div>
+    <div><b>2 offices</b>Tulsa and Oklahoma City</div>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>Every roof,<br>every job</h2>
+      <p>Licensed, insured crews and our own inspection and claims specialists. Homes, rentals and commercial buildings.</p>
+    </div>
+    <ul>
+      <li><h3>Roof replacement</h3><p>Asphalt, metal, tile, wood and slate. Full tear-off, new roof, site cleaned the same day.</p><a href="#contact">Get a quote</a></li>
+      <li><h3>Repairs &amp; leaks</h3><p>Missing shingles, flashing, active leaks. Emergency tarping when the weather won't wait.</p><a href="#contact">Book a repair</a></li>
+      <li><h3>Storm &amp; hail damage</h3><p>We inspect, document the damage and meet your adjuster on the roof with you.</p><a href="#storm">How claims work</a></li>
+      <li><h3>Commercial roofing</h3><p>TPO, PVC, EPDM, modified bitumen and roof coatings for businesses across Greater Tulsa.</p><a href="#contact">Talk to us</a></li>
+      <li><h3>Gutters &amp; siding</h3><p>Storm-damaged gutters and siding repaired along with the roof, so it's one crew and one claim.</p><a href="#contact">Get a quote</a></li>
+      <li><h3>Financing</h3><p>Spread the cost of a new roof with financing through Lyon Financial.</p><a href="https://www.lyonfinancial.net/apply/">See options</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="storm" id="storm">
+  <div class="wrap">
+    <div class="head">
+      <h2>Storm came through?<br>Here's what happens next.</h2>
+      <p>Oklahoma hail doesn't wait, and neither do we. Most homeowners never deal with a claim until the day they need one, so we walk you through all of it.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Free inspection</h3><p>A NuRoof claims specialist checks your roof and tells you honestly whether the damage qualifies.</p></li>
+      <li><h3>Stop the leak</h3><p>If water is getting in, we tarp or seal it right away so the damage doesn't spread.</p></li>
+      <li><h3>Meet the adjuster</h3><p>We're on the roof when your insurance adjuster comes out and help you through the paperwork.</p></li>
+      <li><h3>New roof, clean yard</h3><p>Plants and beds covered, roof done, debris cleaned up. Most homes take a day.</p></li>
+    </ol>
+    <div class="cta">
+      <p>Hail or wind damage? Book a free inspection today.</p>
+      <a class="btn btn-o" href="#contact">Book my inspection</a>
+      <a class="btn btn-g" href="tel:+19182717999">(918) 271-7999</a>
+    </div>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="wrap">
+    <div class="head">
+      <h2>What Tulsa<br>says about us</h2>
+      <div class="score"><b>4.9</b><span>★★★★★<br>417 reviews on Google</span></div>
+    </div>
+    <div class="quotes">
+      <figure class="q">
+        <div class="st" aria-label="5 stars">★★★★★</div>
+        <blockquote>“Zero damage to the property and beautiful new roofs on all four.”</blockquote>
+        <cite>Dale Danker<span>Had four roofs replaced by NuRoof</span></cite>
+      </figure>
+      <figure class="q">
+        <div class="st" aria-label="5 stars">★★★★★</div>
+        <blockquote>“The crew showed up early, covered my plants, bushes and some windows… by noon I had a new beautiful roof.”</blockquote>
+        <cite>Carrie Hugeback<span>Hail damage claim</span></cite>
+      </figure>
+      <figure class="q">
+        <div class="st" aria-label="5 stars">★★★★★</div>
+        <blockquote>“One day, everything was done in one day. My yard is immaculate afterwards.”</blockquote>
+        <cite>Barbara Barnes<span>Roof replacement</span></cite>
+      </figure>
+      <figure class="q">
+        <div class="st" aria-label="5 stars">★★★★★</div>
+        <blockquote>“They helped us through the insurance claim process, worked directly with our adjuster, and explained our policy.”</blockquote>
+        <cite>Tiffani Whitecotton<span>Insurance claim</span></cite>
+      </figure>
+      <figure class="q">
+        <div class="st" aria-label="5 stars">★★★★★</div>
+        <blockquote>“Communication, quality, clean up. Respectful and honest.”</blockquote>
+        <cite>Google reviewer<span>Tear-off and new patio cover</span></cite>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="head">
+      <h2>The people who<br>show up</h2>
+      <p>You'll deal with the same people from the first inspection to the final cleanup. Our customers mention them by name.</p>
+    </div>
+    <div class="crew">
+      <figure><div class="ph" style="background-image:url(https://nuroofok.com/wp-content/uploads/w3-webp/uploads/2025/03/Cass-Benner-owner.jpg.webp)" role="img" aria-label="Cassidy Benner"></div><figcaption><b>Cassidy Benner</b><span>Owner</span></figcaption></figure>
+      <figure><div class="ph" style="background-image:url(https://nuroofok.com/wp-content/uploads/w3-webp/uploads/2025/03/Taylor-Moss-office-manager.jpg.webp)" role="img" aria-label="Taylor Moss"></div><figcaption><b>Taylor Moss</b><span>Office Manager</span></figcaption></figure>
+      <figure><div class="ph" style="background-image:url(https://nuroofok.com/wp-content/uploads/w3-webp/uploads/2025/03/Cody-Benner.jpg.webp)" role="img" aria-label="Cody Benner"></div><figcaption><b>Cody Benner</b><span>Project Manager, Inspections &amp; Claims</span></figcaption></figure>
+      <figure><div class="ph" style="background-image:url(https://nuroofok.com/wp-content/uploads/w3-webp/uploads/2025/03/Steven-Selph.jpg.webp)" role="img" aria-label="Steven Selph"></div><figcaption><b>Steven Selph</b><span>Inspections &amp; Claims</span></figcaption></figure>
+      <figure><div class="ph" style="background-image:url(https://nuroofok.com/wp-content/uploads/w3-webp/uploads/2025/03/Josh-Medina.jpg.webp)" role="img" aria-label="Josh Medina"></div><figcaption><b>Josh Medina</b><span>Project Manager, Inspections &amp; Claims</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap area">
+  <div>
+    <h2>Where we work</h2>
+    <div class="towns">
+      <span class="home">Tulsa</span><span>Broken Arrow</span><span>Owasso</span><span>Bixby</span><span>Jenks</span><span>Sand Springs</span><span>Glenpool</span><span>Sapulpa</span><span>Claremore</span><span>Coweta</span><span>Collinsville</span><span>Catoosa</span><span>Skiatook</span><span>Bartlesville</span><span>Muskogee</span><span>Oklahoma City</span>
+    </div>
+    <p class="note">Plus 20+ more communities across northeastern Oklahoma. Not sure if we cover you? Just call.</p>
+  </div>
+  <div>
+    <h2>Questions</h2>
+    <details><summary>Does insurance cover a new roof?</summary><p>It often does when storm damage meets your insurer's criteria. We inspect for free, tell you honestly whether it qualifies, and guide you through the claim. If it doesn't qualify, you get a repair estimate instead.</p></details>
+    <details><summary>How long does a replacement take?</summary><p>Most homes are done in a single day, including cleanup. Larger or steeper roofs can take a little longer, and we'll tell you up front.</p></details>
+    <details><summary>Do you work weekends?</summary><p>Yes. Our crews work seven days a week, and we handle emergency leak repair when storms hit.</p></details>
+    <details><summary>Can I finance my roof?</summary><p>Yes, through Lyon Financial. Ask us when we give you your written estimate.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get your free<br><span>written estimate</span></h2>
+      <a class="big" href="tel:+19182717999">(918) 271-7999</a>
+      <p style="color:var(--mute)">Or email <a href="mailto:info@nuroof.net" style="color:#fff">info@nuroof.net</a>. Office open Monday to Friday, crews out seven days a week.</p>
+      <div class="offices">
+        <div><b>Tulsa</b><p>10302A E 46th Pl<br>Tulsa, OK 74146</p></div>
+        <div><b>Oklahoma City</b><p>9220 W Reno Avenue<br>Oklahoma City, OK<br>(405) 603-6383</p></div>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+      <h3>Request an estimate</h3>
+      <label>Name<input required autocomplete="name"></label>
+      <label>Phone<input required type="tel" autocomplete="tel"></label>
+      <label class="full">Address of the property<input autocomplete="street-address"></label>
+      <label class="full">What do you need?
+        <select><option>Storm or hail damage</option><option>Roof replacement</option><option>Leak or repair</option><option>Commercial roof</option><option>Something else</option></select>
+      </label>
+      <label class="full">Anything we should know?<textarea></textarea></label>
+      <button class="btn btn-o full" type="submit">Send my request</button>
+      <p class="ok">Got it. On your live site, this request lands straight in your inbox.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="https://nuroofok.com/wp-content/uploads/w3-webp/uploads/2019/01/NuROOFCONSTRUCTION-1.png.webp" alt="NuRoof & Construction" width="114" height="34">
+    <span>Licensed &amp; insured roofing contractor · Tulsa &amp; Oklahoma City</span>
+    <span>© 2026 NuRoof &amp; Construction</span>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-g" href="tel:+19182717999">Call now</a>
+  <a class="btn btn-o" href="#contact">Free estimate</a>
+</div>
+</body>
+</html>
