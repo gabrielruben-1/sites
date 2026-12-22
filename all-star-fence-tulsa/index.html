@@ -59,7 +59,7 @@ h3{font-size:25px;line-height:1.1}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .proof div{padding:26px 24px;border-left:1px solid color-mix(in srgb,var(--on) 22%,transparent);font:600 16px/1.25 "Source Sans 3",sans-serif}
 .proof div:first-child{border-left:0;padding-left:0}
-.proof b{display:block;font:800 32px/1.05 var(--d),sans-serif;text-transform:uppercase;margin-bottom:4px}
+.proof b{display:block;font:800 clamp(21px,5.6vw,32px)/1.05 var(--d),sans-serif;overflow-wrap:anywhere;text-transform:uppercase;margin-bottom:4px}
 /* services */
 .svc{padding:120px 0 100px}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
@@ -171,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 /* spotlight */
 .spot{background:var(--paper2);padding:120px 0}
 .spot .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.spot .pic{aspect-ratio:4/5;border-radius:12px;background:var(--plate) center 15%/cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.spot .pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border-radius:12px;background:var(--plate);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .spot .pic.wide{aspect-ratio:4/3}
 .spot blockquote{font:800 clamp(28px,3.2vw,42px)/1.15 var(--d),sans-serif;margin:22px 0}
 .spot .who{font-weight:600}.spot .who span{display:block;font-weight:400;color:var(--mute2)}
@@ -190,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .hero .wrap{grid-template-columns:1fr;padding:120px 0 56px}
  .badge{justify-self:start;width:auto;display:flex;align-items:center;gap:18px;padding:18px 22px}
  .badge b{font-size:56px}.badge .stars{margin:0 0 4px}.badge .g{display:none}
- .proof .wrap{grid-template-columns:1fr 1fr}
+ .proof .wrap{grid-template-columns:1fr 1fr!important}
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
@@ -224,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 
 </div></section>
 
-<section class="proof" aria-label="Why All-Star Fence"><div class="wrap"><div><b>Local</b>Locally owned</div><div><b><span data-count="40">40</span>+ years</b>Combined experience</div><div><b>Repair &amp; install</b>Both, done right</div></div></section>
+<section class="proof" aria-label="Why All-Star Fence"><div class="wrap" style="grid-template-columns:repeat(3,1fr)"><div><b>Local</b>Locally owned</div><div><b><span data-count="40">40</span>+ years</b>Combined experience</div><div><b>Repair &amp; install</b>Both, done right</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">A locally owned fence company serving Tulsa and the surrounding counties, specializing in fence repair and new installation.</p></div>
 <ul><li class="rv"><h3>New installation</h3><p>New fences for homes and businesses.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Fence repair</h3><p>Repairs to keep your fence standing strong.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Gates</h3><p>Gates installed and repaired.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Free estimates</h3><p>Tell us about your project.</p><a href="#contact">Get a quote</a></li></ul></div></section>

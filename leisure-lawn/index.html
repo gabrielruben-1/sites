@@ -59,7 +59,7 @@ h3{font-size:25px;line-height:1.1}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .proof div{padding:26px 24px;border-left:1px solid color-mix(in srgb,var(--on) 22%,transparent);font:600 16px/1.25 "Source Sans 3",sans-serif}
 .proof div:first-child{border-left:0;padding-left:0}
-.proof b{display:block;font:800 32px/1.05 var(--d),sans-serif;;margin-bottom:4px}
+.proof b{display:block;font:800 clamp(21px,5.6vw,32px)/1.05 var(--d),sans-serif;overflow-wrap:anywhere;;margin-bottom:4px}
 /* services */
 .svc{padding:120px 0 100px}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
@@ -171,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 /* spotlight */
 .spot{background:var(--paper2);padding:120px 0}
 .spot .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.spot .pic{aspect-ratio:4/5;border-radius:12px;background:var(--plate) center 15%/cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.spot .pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border-radius:12px;background:var(--plate);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .spot .pic.wide{aspect-ratio:4/3}
 .spot blockquote{font:800 clamp(28px,3.2vw,42px)/1.15 var(--d),sans-serif;margin:22px 0}
 .spot .who{font-weight:600}.spot .who span{display:block;font-weight:400;color:var(--mute2)}
@@ -190,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .hero .wrap{grid-template-columns:1fr;padding:120px 0 56px}
  .badge{justify-self:start;width:auto;display:flex;align-items:center;gap:18px;padding:18px 22px}
  .badge b{font-size:56px}.badge .stars{margin:0 0 4px}.badge .g{display:none}
- .proof .wrap{grid-template-columns:1fr 1fr}
+ .proof .wrap{grid-template-columns:1fr 1fr!important}
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
@@ -224,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <a class="badge" href="#reviews" aria-label="Rated 4.5 out of 5 by 35 Google reviewers"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.66 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.68 3.7 14.55 2.75 12 2.75 6.9 2.75 2.75 6.9 2.75 12S6.9 21.25 12 21.25c5.33 0 8.86-3.75 8.86-9.02 0-.6-.07-1.06-.16-1.53z"/></svg><b><span data-count="4.5">4.5</span></b><div><div class="stars" style="font-size:15px;letter-spacing:0">out of 5 stars</div><small>from 35 Google reviews</small></div></a>
 </div></section>
 
-<section class="proof" aria-label="Why Leisure Lawn"><div class="wrap"><div><b>Detail</b>A perfectionist approach on every yard</div><div><b><span data-count="3">3</span> plans</b>Basic, Standard and Premium packages</div><div><b>Year-round</b>Service suited to Oklahoma&#x27;s climate</div><div><b>Free quote</b>Request a free quote online</div></div></section>
+<section class="proof" aria-label="Why Leisure Lawn"><div class="wrap" style="grid-template-columns:repeat(4,1fr)"><div><b>Detail</b>A perfectionist approach on every yard</div><div><b><span data-count="3">3</span> plans</b>Basic, Standard and Premium packages</div><div><b>Year-round</b>Service suited to Oklahoma&#x27;s climate</div><div><b>Free quote</b>Request a free quote online</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">Mowing, trimming, flower beds, mulch and seasonal cleanups in Tulsa and nearby towns, done by a crew that pays extra attention to detail.</p></div>
 <ul><li class="rv"><h3>Lawn mowing</h3><p>Regular mowing with clean edges.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Shrub trimming</h3><p>Edge, hedge and shrub trimming.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Spring &amp; fall cleanup</h3><p>Seasonal yard cleanups, start to finish.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Flower bed design</h3><p>Bed design and installation.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Fresh mulch</h3><p>Clean, fresh mulch for your beds.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Weed control</h3><p>Weed control and basic fertilization in our Premium plan.</p><a href="#contact">Get a quote</a></li></ul></div></section>

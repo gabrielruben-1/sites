@@ -205,7 +205,7 @@ h3{font-size:25px;line-height:1.1}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .proof div{padding:26px 24px;border-left:1px solid color-mix(in srgb,var(--on) 22%%,transparent);font:600 16px/1.25 "Source Sans 3",sans-serif}
 .proof div:first-child{border-left:0;padding-left:0}
-.proof b{display:block;font:%(dw)s 32px/1.05 var(--d),sans-serif;%(tt)s;margin-bottom:4px}
+.proof b{display:block;font:%(dw)s clamp(21px,5.6vw,32px)/1.05 var(--d),sans-serif;overflow-wrap:anywhere;%(tt)s;margin-bottom:4px}
 /* services */
 .svc{padding:120px 0 100px}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
@@ -317,7 +317,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 /* spotlight */
 .spot{background:var(--paper2);padding:120px 0}
 .spot .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.spot .pic{aspect-ratio:4/5;border-radius:12px;background:var(--plate) center 15%%/cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.spot .pic{display:block;width:100%%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%%;border-radius:12px;background:var(--plate);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .spot .pic.wide{aspect-ratio:4/3}
 .spot blockquote{font:%(dw)s clamp(28px,3.2vw,42px)/1.15 var(--d),sans-serif;margin:22px 0}
 .spot .who{font-weight:600}.spot .who span{display:block;font-weight:400;color:var(--mute2)}
@@ -336,7 +336,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .hero .wrap{grid-template-columns:1fr;padding:120px 0 56px}
  .badge{justify-self:start;width:auto;display:flex;align-items:center;gap:18px;padding:18px 22px}
  .badge b{font-size:56px}.badge .stars{margin:0 0 4px}.badge .g{display:none}
- .proof .wrap{grid-template-columns:1fr 1fr}
+ .proof .wrap{grid-template-columns:1fr 1fr!important}
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
@@ -466,7 +466,8 @@ def page(d):
     steps = d.get('steps') or steps
     if d.get('logo'):
         chip = '' if d.get('logo_dark') else ' chip'
-        logo = f'<img class="{chip.strip()}" src="{E(d["logo"])}" alt="{E(d["name"])}" height="46">'
+        fb = "this.outerHTML='<span class=&quot;lt&quot;>" + E(d['short']).replace("'", "&#39;") + "</span>'"
+        logo = f'<img class="{chip.strip()}" src="{E(d["logo"])}" alt="{E(d["name"])}" height="46" onerror="{fb}">'
     else:
         logo = f'<span class="lt">{E(d["short"])}</span>'
     city = d['city'].split(',')[0]
@@ -494,16 +495,16 @@ def page(d):
     marq = f'<div class="marq" aria-hidden="true"><div class="in">{mq}{mq}</div></div>'
     work = ''
     if len(d.get('gallery') or []) >= 4:
-        figs = ''.join(f'<figure><img src="{E(u)}" alt="Recent {E(d["short"])} project" loading="lazy"></figure>' for u in d['gallery'])
+        figs = ''.join(f'<figure><img src="{E(u)}" alt="Recent {E(d["short"])} project" loading="lazy" onerror="this.parentNode.remove()"></figure>' for u in d['gallery'])
         work = f'<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">{E(d.get("work_sub") or "Real jobs by our crew, right here around " + d["city"].split(",")[0] + ".")}</p></div><div class="track">{figs}</div></section>'
     awards = ''
     if d.get('awards'):
-        ims = ''.join(f'<img src="{E(u)}" alt="{E(a)}" loading="lazy">' for u, a in d['awards'])
+        ims = ''.join(f'<img src="{E(u)}" alt="{E(a)}" loading="lazy" onerror="this.remove()">' for u, a in d['awards'])
         awards = f'<section class="awards" aria-label="Awards"><div class="wrap"><p>{E(d.get("awards_sub") or "Recognized by Tulsa homeowners and the press.")}</p><div class="arow">{ims}</div></div></section>'
     spot = ''
     if d.get('spot'):
         sp = d['spot']
-        spot = f'<section class="spot"><div class="wrap"><div class="pic rv{" wide" if sp.get("wide") else ""}" style="background-image:url({E(sp["photo"])})" role="img" aria-label="{E(sp["alt"])}"></div><div class="rv"><span class="tag">{E(sp["tag"])}</span><blockquote>“{E(sp["quote"])}”</blockquote><p class="who">{E(sp["who"])}<span>{E(sp["ctx"])}</span></p></div></div></section>'
+        spot = f'<section class="spot"><div class="wrap"><img class="pic rv{" wide" if sp.get("wide") else ""}" src="{E(sp["photo"])}" alt="{E(sp["alt"])}" loading="lazy" onerror="this.closest(&quot;.wrap&quot;).style.gridTemplateColumns=&quot;1fr&quot;;this.remove()"><div class="rv"><span class="tag">{E(sp["tag"])}</span><blockquote>“{E(sp["quote"])}”</blockquote><p class="who">{E(sp["who"])}<span>{E(sp["ctx"])}</span></p></div></div></section>'
     vid = d.get('video')
     if vid:
         heromedia = f'<video class="bg" autoplay muted loop playsinline preload="auto" poster="{E(hero)}" aria-hidden="true"><source src="{E(vid)}" type="video/mp4"></video>'
@@ -541,7 +542,7 @@ def page(d):
 {badge}
 </div></section>
 {awards}
-<section class="proof" aria-label="Why {E(d["short"])}"><div class="wrap">{proof}</div></section>
+<section class="proof" aria-label="Why {E(d["short"])}"><div class="wrap" style="grid-template-columns:repeat({min(4,len(d["why"]))},1fr)">{proof}</div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">{E(d.get("svc_sub") or d["sub"])}</p></div>
 <ul>{svcs}</ul></div></section>

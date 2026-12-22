@@ -59,7 +59,7 @@ h3{font-size:25px;line-height:1.1}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .proof div{padding:26px 24px;border-left:1px solid color-mix(in srgb,var(--on) 22%,transparent);font:600 16px/1.25 "Source Sans 3",sans-serif}
 .proof div:first-child{border-left:0;padding-left:0}
-.proof b{display:block;font:800 32px/1.05 var(--d),sans-serif;text-transform:uppercase;margin-bottom:4px}
+.proof b{display:block;font:800 clamp(21px,5.6vw,32px)/1.05 var(--d),sans-serif;overflow-wrap:anywhere;text-transform:uppercase;margin-bottom:4px}
 /* services */
 .svc{padding:120px 0 100px}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
@@ -171,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 /* spotlight */
 .spot{background:var(--paper2);padding:120px 0}
 .spot .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.spot .pic{aspect-ratio:4/5;border-radius:12px;background:var(--plate) center 15%/cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.spot .pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border-radius:12px;background:var(--plate);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .spot .pic.wide{aspect-ratio:4/3}
 .spot blockquote{font:800 clamp(28px,3.2vw,42px)/1.15 var(--d),sans-serif;margin:22px 0}
 .spot .who{font-weight:600}.spot .who span{display:block;font-weight:400;color:var(--mute2)}
@@ -190,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .hero .wrap{grid-template-columns:1fr;padding:120px 0 56px}
  .badge{justify-self:start;width:auto;display:flex;align-items:center;gap:18px;padding:18px 22px}
  .badge b{font-size:56px}.badge .stars{margin:0 0 4px}.badge .g{display:none}
- .proof .wrap{grid-template-columns:1fr 1fr}
+ .proof .wrap{grid-template-columns:1fr 1fr!important}
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
@@ -211,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="#" aria-label="Epic Roofing &amp; Construction home"><img class="chip" src="https://epicroofs.net/wp-content/uploads/2024/12/Untitled-design-68.png" alt="Epic Roofing &amp; Construction" height="46"></a>
+<a class="logo" href="#" aria-label="Epic Roofing &amp; Construction home"><img class="chip" src="https://epicroofs.net/wp-content/uploads/2024/12/Untitled-design-68.png" alt="Epic Roofing &amp; Construction" height="46" onerror="this.outerHTML='<span class=&quot;lt&quot;>Epic</span>'"></a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
 <a class="tel" href="tel:+19187710177"><span>Call us</span>(918) 771-0177</a>
 </div></header>
@@ -223,8 +223,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <div class="ctas"><a class="btn btn-a" href="#contact">Get a free quote</a><a class="btn btn-g" href="tel:+19187710177"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (918) 771-0177</a></div></div>
 <a class="badge" href="#reviews" aria-label="Rated 4.9 out of 5 by 265 Google reviewers"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.66 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.68 3.7 14.55 2.75 12 2.75 6.9 2.75 2.75 6.9 2.75 12S6.9 21.25 12 21.25c5.33 0 8.86-3.75 8.86-9.02 0-.6-.07-1.06-.16-1.53z"/></svg><b><span data-count="4.9">4.9</span></b><div><div class="stars" aria-hidden="true">★★★★★</div><small>from 265 Google reviews</small></div></a>
 </div></section>
-<section class="awards" aria-label="Awards"><div class="wrap"><p>Award-winning roofing, as voted by Tulsa.</p><div class="arow"><img src="https://epicroofs.net/wp-content/uploads/2024/12/2-1.jpg" alt="Angie&#x27;s List Super Service Award 2020" loading="lazy"><img src="https://epicroofs.net/wp-content/uploads/2024/12/3-2.jpg" alt="Tulsa World Best in the World winner 2019" loading="lazy"><img src="https://epicroofs.net/wp-content/uploads/2024/12/1-3.jpg" alt="Tulsa World Best in the World winner" loading="lazy"><img src="https://epicroofs.net/wp-content/uploads/2024/12/Untitled-design-79.jpg" alt="Tulsa World Best in the World finalist 2024" loading="lazy"></div></div></section>
-<section class="proof" aria-label="Why Epic"><div class="wrap"><div><b>Since 2017</b>Locally owned by Garrett Boulware and Chris Jensen</div><div><b>Licensed</b>Oklahoma roofing license #80003667</div><div><b><span data-count="1">1</span> day</b>Most full replacements finished in a single day</div><div><b>Military</b>Discount for service members and veterans</div></div></section>
+<section class="awards" aria-label="Awards"><div class="wrap"><p>Award-winning roofing, as voted by Tulsa.</p><div class="arow"><img src="https://epicroofs.net/wp-content/uploads/2024/12/2-1.jpg" alt="Angie&#x27;s List Super Service Award 2020" loading="lazy" onerror="this.remove()"><img src="https://epicroofs.net/wp-content/uploads/2024/12/3-2.jpg" alt="Tulsa World Best in the World winner 2019" loading="lazy" onerror="this.remove()"><img src="https://epicroofs.net/wp-content/uploads/2024/12/1-3.jpg" alt="Tulsa World Best in the World winner" loading="lazy" onerror="this.remove()"><img src="https://epicroofs.net/wp-content/uploads/2024/12/Untitled-design-79.jpg" alt="Tulsa World Best in the World finalist 2024" loading="lazy" onerror="this.remove()"></div></div></section>
+<section class="proof" aria-label="Why Epic"><div class="wrap" style="grid-template-columns:repeat(4,1fr)"><div><b>Since 2017</b>Locally owned by Garrett Boulware and Chris Jensen</div><div><b>Licensed</b>Oklahoma roofing license #80003667</div><div><b><span data-count="1">1</span> day</b>Most full replacements finished in a single day</div><div><b>Military</b>Discount for service members and veterans</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">Roof replacements, repairs and storm damage across Tulsa. Free inspections, help with your insurance claim, and a crew that finishes fast.</p></div>
 <ul><li class="rv"><h3>Roof replacement</h3><p>Full tear-off and new roof with premier shingle materials, often done in a single day.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Roof repair</h3><p>Leaks, missing shingles and urgent patching before the next rain.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Storm &amp; insurance claims</h3><p>We inspect the damage and walk you through the insurance process.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Free roof inspections</h3><p>An honest look at your roof, with no pressure and no obligation.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Roof coatings</h3><p>GacoFlex silicone coatings to extend the life of low-slope roofs.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Solar</h3><p>Solar panel installation from the same team that knows your roof.</p><a href="#contact">Get a quote</a></li></ul></div></section>

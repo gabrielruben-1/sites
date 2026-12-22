@@ -59,7 +59,7 @@ h3{font-size:25px;line-height:1.1}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .proof div{padding:26px 24px;border-left:1px solid color-mix(in srgb,var(--on) 22%,transparent);font:600 16px/1.25 "Source Sans 3",sans-serif}
 .proof div:first-child{border-left:0;padding-left:0}
-.proof b{display:block;font:800 32px/1.05 var(--d),sans-serif;text-transform:uppercase;margin-bottom:4px}
+.proof b{display:block;font:800 clamp(21px,5.6vw,32px)/1.05 var(--d),sans-serif;overflow-wrap:anywhere;text-transform:uppercase;margin-bottom:4px}
 /* services */
 .svc{padding:120px 0 100px}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
@@ -171,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 /* spotlight */
 .spot{background:var(--paper2);padding:120px 0}
 .spot .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.spot .pic{aspect-ratio:4/5;border-radius:12px;background:var(--plate) center 15%/cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.spot .pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border-radius:12px;background:var(--plate);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .spot .pic.wide{aspect-ratio:4/3}
 .spot blockquote{font:800 clamp(28px,3.2vw,42px)/1.15 var(--d),sans-serif;margin:22px 0}
 .spot .who{font-weight:600}.spot .who span{display:block;font-weight:400;color:var(--mute2)}
@@ -190,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .hero .wrap{grid-template-columns:1fr;padding:120px 0 56px}
  .badge{justify-self:start;width:auto;display:flex;align-items:center;gap:18px;padding:18px 22px}
  .badge b{font-size:56px}.badge .stars{margin:0 0 4px}.badge .g{display:none}
- .proof .wrap{grid-template-columns:1fr 1fr}
+ .proof .wrap{grid-template-columns:1fr 1fr!important}
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
@@ -211,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="#" aria-label="Tulsa Driveways home"><img class="chip" src="https://tulsadriveways.com/wp-content/uploads/2025/02/TD_Full@2x.png" alt="Tulsa Driveways" height="46"></a>
+<a class="logo" href="#" aria-label="Tulsa Driveways home"><img class="chip" src="https://tulsadriveways.com/wp-content/uploads/2025/02/TD_Full@2x.png" alt="Tulsa Driveways" height="46" onerror="this.outerHTML='<span class=&quot;lt&quot;>Tulsa Driveways</span>'"></a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
 <a class="tel" href="tel:+19189862944"><span>Call us</span>(918) 986-2944</a>
 </div></header>
@@ -224,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <a class="badge" href="#reviews" aria-label="Rated 5.0 out of 5 by 123 Google reviewers"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.66 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.68 3.7 14.55 2.75 12 2.75 6.9 2.75 2.75 6.9 2.75 12S6.9 21.25 12 21.25c5.33 0 8.86-3.75 8.86-9.02 0-.6-.07-1.06-.16-1.53z"/></svg><b><span data-count="5.0">5.0</span></b><div><div class="stars" aria-hidden="true">★★★★★</div><small>from 123 Google reviews</small></div></a>
 </div></section>
 
-<section class="proof" aria-label="Why Tulsa Driveways"><div class="wrap"><div><b>Family-owned</b>Locally operated by owner Keith</div><div><b>No surprises</b>Detailed quotes after meeting the owner</div><div><b>Built right</b>Made for clay soil and freeze-thaw</div><div><b><span data-count="106">106</span> reviews</b>Five stars on Google</div></div></section>
+<section class="proof" aria-label="Why Tulsa Driveways"><div class="wrap" style="grid-template-columns:repeat(4,1fr)"><div><b>Family-owned</b>Locally operated by owner Keith</div><div><b>No surprises</b>Detailed quotes after meeting the owner</div><div><b>Built right</b>Made for clay soil and freeze-thaw</div><div><b><span data-count="123">123</span> reviews</b>Rated 5.0 on Google</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">Driveways, patios, pergolas, pickleball courts and parking lots, built for Oklahoma clay soil and freeze-thaw winters. Family-owned and locally operated.</p></div>
 <ul><li class="rv"><h3>Driveways</h3><p>Replacement, new installs and extensions.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Driveway repair</h3><p>Fix cracks and failing sections.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Patios</h3><p>Custom and stamped concrete patios.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Pergolas &amp; outdoor living</h3><p>Pergolas, fire pit areas and walkways.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Pickleball courts</h3><p>Residential and commercial courts.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Parking lots</h3><p>Commercial concrete for heavy traffic.</p><a href="#contact">Get a quote</a></li></ul></div></section>
@@ -236,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <path class="joint" d="M140 260 H480 M310 180 L230 340" pathLength="100"/>
 <path d="M60 340 V364 H400 V340 M400 364 L560 204 V180" class="edge2"/></svg></div>
 </div></section>
-<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real jobs by our crew, right here around Tulsa.</p></div><div class="track"><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_LargeDrivewayWithConcreteWalkway3.jpg" alt="Recent Tulsa Driveways project" loading="lazy"></figure><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_BackyardPergola2.jpg" alt="Recent Tulsa Driveways project" loading="lazy"></figure><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_PatioInFrontOfHouse.jpg" alt="Recent Tulsa Driveways project" loading="lazy"></figure><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_PickleballCourt.jpg" alt="Recent Tulsa Driveways project" loading="lazy"></figure><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_CircularPatio.jpg" alt="Recent Tulsa Driveways project" loading="lazy"></figure><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_LargeCircularDrivewayOverheadPicture.jpg" alt="Recent Tulsa Driveways project" loading="lazy"></figure></div></section>
+<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real jobs by our crew, right here around Tulsa.</p></div><div class="track"><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_LargeDrivewayWithConcreteWalkway3.jpg" alt="Recent Tulsa Driveways project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_BackyardPergola2.jpg" alt="Recent Tulsa Driveways project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_PatioInFrontOfHouse.jpg" alt="Recent Tulsa Driveways project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_PickleballCourt.jpg" alt="Recent Tulsa Driveways project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_CircularPatio.jpg" alt="Recent Tulsa Driveways project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsadriveways.com/wp-content/uploads/2025/02/TulsaDriveways_LargeCircularDrivewayOverheadPicture.jpg" alt="Recent Tulsa Driveways project" loading="lazy" onerror="this.parentNode.remove()"></figure></div></section>
 <section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What Tulsa<br>is saying</h2><div class="score"><b>5.0</b><span>★★★★★<br>123 reviews on Google</span></div></div><div class="quotes"><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Sam is honest and I appreciated his integrity.”</blockquote><cite>daryl ping<span>Back patio</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“He gave an upfront, all-inclusive price guarantee, no hidden fees, no run around, no crazy sales pitch, just straight forward honest pricing.”</blockquote><cite>Mandy T<span>Concrete project</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Sam and his crew did a superb job in giving my back patio new life.”</blockquote><cite>daryl ping<span>Back patio</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They completed the job in two days with no interruption in my daily routine.”</blockquote><cite>daryl ping<span>Back patio</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Sam and his crew did a wonderful job with my front porch project.”</blockquote><cite>Jenny Miller<span>Front porch rebuild</span></cite></figure></div></div></section>
 
 

@@ -59,7 +59,7 @@ h3{font-size:25px;line-height:1.1}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .proof div{padding:26px 24px;border-left:1px solid color-mix(in srgb,var(--on) 22%,transparent);font:600 16px/1.25 "Source Sans 3",sans-serif}
 .proof div:first-child{border-left:0;padding-left:0}
-.proof b{display:block;font:800 32px/1.05 var(--d),sans-serif;text-transform:uppercase;margin-bottom:4px}
+.proof b{display:block;font:800 clamp(21px,5.6vw,32px)/1.05 var(--d),sans-serif;overflow-wrap:anywhere;text-transform:uppercase;margin-bottom:4px}
 /* services */
 .svc{padding:120px 0 100px}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
@@ -171,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 /* spotlight */
 .spot{background:var(--paper2);padding:120px 0}
 .spot .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.spot .pic{aspect-ratio:4/5;border-radius:12px;background:var(--plate) center 15%/cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.spot .pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border-radius:12px;background:var(--plate);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .spot .pic.wide{aspect-ratio:4/3}
 .spot blockquote{font:800 clamp(28px,3.2vw,42px)/1.15 var(--d),sans-serif;margin:22px 0}
 .spot .who{font-weight:600}.spot .who span{display:block;font-weight:400;color:var(--mute2)}
@@ -190,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .hero .wrap{grid-template-columns:1fr;padding:120px 0 56px}
  .badge{justify-self:start;width:auto;display:flex;align-items:center;gap:18px;padding:18px 22px}
  .badge b{font-size:56px}.badge .stars{margin:0 0 4px}.badge .g{display:none}
- .proof .wrap{grid-template-columns:1fr 1fr}
+ .proof .wrap{grid-template-columns:1fr 1fr!important}
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
@@ -211,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="#" aria-label="Tulsa Auto Gems home"><img class="" src="https://tulsaautogems.com/Tulsa-Auto-Gems.png" alt="Tulsa Auto Gems" height="46"></a>
+<a class="logo" href="#" aria-label="Tulsa Auto Gems home"><img class="" src="https://tulsaautogems.com/Tulsa-Auto-Gems.png" alt="Tulsa Auto Gems" height="46" onerror="this.outerHTML='<span class=&quot;lt&quot;>Tulsa Auto Gems</span>'"></a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
 <a class="tel" href="tel:+19188149030"><span>Call us</span>(918) 814-9030</a>
 </div></header>
@@ -224,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <a class="badge" href="#reviews" aria-label="Rated 5.0 out of 5 by 59 Google reviewers"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.66 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.68 3.7 14.55 2.75 12 2.75 6.9 2.75 2.75 6.9 2.75 12S6.9 21.25 12 21.25c5.33 0 8.86-3.75 8.86-9.02 0-.6-.07-1.06-.16-1.53z"/></svg><b><span data-count="5.0">5.0</span></b><div><div class="stars" aria-hidden="true">★★★★★</div><small>from 59 Google reviews</small></div></a>
 </div></section>
 
-<section class="proof" aria-label="Why Tulsa Auto Gems"><div class="wrap"><div><b>Since 2004</b>Family-owned in Tulsa</div><div><b>Specialists</b>Honda, Acura, Toyota and Lexus</div><div><b>OEM quality</b>Quality parts on every repair</div><div><b>Honest</b>Straight answers on what your car needs</div></div></section>
+<section class="proof" aria-label="Why Tulsa Auto Gems"><div class="wrap" style="grid-template-columns:repeat(4,1fr)"><div><b>Since 2004</b>Family-owned in Tulsa</div><div><b>Specialists</b>Honda, Acura, Toyota and Lexus</div><div><b>OEM quality</b>Quality parts on every repair</div><div><b>Honest</b>Straight answers on what your car needs</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">Specializing in Honda, Acura, Toyota and Lexus, with honest diagnostics, OEM-quality parts and a family-owned shop that treats your car like its own.</p></div>
 <ul><li class="rv"><h3>Timing belts</h3><p>Timing belts, water pumps and interference engine work.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Brakes &amp; suspension</h3><p>Pads, rotors, shocks, struts and alignment.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>AC &amp; climate</h3><p>Fast AC diagnosis and repair for Oklahoma summers.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Electrical</h3><p>Batteries, alternators, starters and diagnostics.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Engine performance</h3><p>Tune-ups, diagnostics and fuel system service.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Maintenance</h3><p>Oil changes, fluids, belts, hoses and inspections.</p><a href="#contact">Get a quote</a></li></ul></div></section>
@@ -234,7 +234,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <g class="needle"><path d="M296 260 L300 110 L304 260 Z" class="ndl"/></g><circle cx="300" cy="260" r="16" class="hub"/>
 <text x="300" y="370" class="tlab" text-anchor="middle">ROAD READY</text></svg></div>
 </div></section>
-<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real repairs from our shop on E 38th St.</p></div><div class="track"><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems6.png" alt="Recent Tulsa Auto Gems project" loading="lazy"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems2.png" alt="Recent Tulsa Auto Gems project" loading="lazy"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems1.png" alt="Recent Tulsa Auto Gems project" loading="lazy"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems4.png" alt="Recent Tulsa Auto Gems project" loading="lazy"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems3.png" alt="Recent Tulsa Auto Gems project" loading="lazy"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems5.png" alt="Recent Tulsa Auto Gems project" loading="lazy"></figure></div></section>
+<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real repairs from our shop on E 38th St.</p></div><div class="track"><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems6.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems2.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems1.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems4.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems3.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems5.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure></div></section>
 <section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What Tulsa<br>is saying</h2><div class="score"><b>5.0</b><span>★★★★★<br>59 reviews on Google</span></div></div><div class="quotes"><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“The owner is hands-down one of the most genuine and honest mechanics I have ever met.”</blockquote><cite>Andrew Shiplett<span>Auto repair</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They took the time to explain what needed to be done and kept me updated along the way.”</blockquote><cite>Tony Jr<span>Timing belt and transmission service</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“This is exactly the kind of shop people hope to find and then stick with for years.”</blockquote><cite>Andrew Shiplett<span>Auto repair</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“First time bringing my car to Omar and I’m really happy with my experience here.”</blockquote><cite>Tony Jr<span>First visit</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“He and his brother run a GREAT shop.”</blockquote><cite>Google reviewer<span>Customer</span></cite></figure></div></div></section>
 
 

@@ -59,7 +59,7 @@ h3{font-size:25px;line-height:1.1}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .proof div{padding:26px 24px;border-left:1px solid color-mix(in srgb,var(--on) 22%,transparent);font:600 16px/1.25 "Source Sans 3",sans-serif}
 .proof div:first-child{border-left:0;padding-left:0}
-.proof b{display:block;font:700 32px/1.05 var(--d),sans-serif;text-transform:uppercase;margin-bottom:4px}
+.proof b{display:block;font:700 clamp(21px,5.6vw,32px)/1.05 var(--d),sans-serif;overflow-wrap:anywhere;text-transform:uppercase;margin-bottom:4px}
 /* services */
 .svc{padding:120px 0 100px}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
@@ -171,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 /* spotlight */
 .spot{background:var(--paper2);padding:120px 0}
 .spot .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.spot .pic{aspect-ratio:4/5;border-radius:12px;background:var(--plate) center 15%/cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.spot .pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border-radius:12px;background:var(--plate);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .spot .pic.wide{aspect-ratio:4/3}
 .spot blockquote{font:700 clamp(28px,3.2vw,42px)/1.15 var(--d),sans-serif;margin:22px 0}
 .spot .who{font-weight:600}.spot .who span{display:block;font-weight:400;color:var(--mute2)}
@@ -190,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .hero .wrap{grid-template-columns:1fr;padding:120px 0 56px}
  .badge{justify-self:start;width:auto;display:flex;align-items:center;gap:18px;padding:18px 22px}
  .badge b{font-size:56px}.badge .stars{margin:0 0 4px}.badge .g{display:none}
- .proof .wrap{grid-template-columns:1fr 1fr}
+ .proof .wrap{grid-template-columns:1fr 1fr!important}
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
@@ -211,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="#" aria-label="Level 5 Electric home"><img class="chip" src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/06bc3c78-6a3a-4991-b1af-fbe70d74d03d/815291fe-1ccf-4585-857f-d243c7e70bea.png" alt="Level 5 Electric" height="46"></a>
+<a class="logo" href="#" aria-label="Level 5 Electric home"><img class="chip" src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/06bc3c78-6a3a-4991-b1af-fbe70d74d03d/815291fe-1ccf-4585-857f-d243c7e70bea.png" alt="Level 5 Electric" height="46" onerror="this.outerHTML='<span class=&quot;lt&quot;>Level 5</span>'"></a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
 <a class="tel" href="tel:+15398672249"><span>Call us</span>539-867-2249</a>
 </div></header>
@@ -224,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 
 </div></section>
 
-<section class="proof" aria-label="Why Level 5"><div class="wrap"><div><b>Since 2019</b>Family-owned and operated</div><div><b>Licensed</b>Licensed and insured</div><div><b>Certified</b>Briggs &amp; Stratton certified dealer</div><div><b>Free</b>Free estimates on every job</div></div></section>
+<section class="proof" aria-label="Why Level 5"><div class="wrap" style="grid-template-columns:repeat(4,1fr)"><div><b>Since 2019</b>Family-owned and operated</div><div><b>Licensed</b>Licensed and insured</div><div><b>Certified</b>Briggs &amp; Stratton certified dealer</div><div><b>Free</b>Free estimates on every job</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">Trusted electrical solutions for homes and businesses across Oklahoma and Arkansas: panels, EV chargers, generators, solar and more.</p></div>
 <ul><li class="rv"><h3>Panel upgrades</h3><p>Safer, bigger panels for modern homes.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Repairs &amp; lighting</h3><p>Electrical repairs, lighting, ceiling fans and outlets.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>EV chargers</h3><p>Home EV charger installation.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Generators</h3><p>Briggs &amp; Stratton certified generator installs.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Commercial</h3><p>New construction, tenant finish-outs, service upgrades.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Solar &amp; battery</h3><p>Solar installation and battery backup systems.</p><a href="#contact">Get a quote</a></li></ul></div></section>
@@ -236,9 +236,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <rect class="lite" data-i="0" x="170" y="280" width="54" height="44"/><rect class="lite" data-i="1" x="376" y="280" width="54" height="44"/><rect class="lite" data-i="2" x="274" y="230" width="52" height="40"/>
 <rect x="272" y="330" width="56" height="70" class="door"/><circle class="bolt" cx="300" cy="80" r="0"/></svg></div>
 </div></section>
-<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real jobs by our crew, right here around Tulsa.</p></div><div class="track"><figure><img src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/1f58ac94-f816-4ad9-8def-a19f92e397a0/IMG_0023.png" alt="Recent Level 5 project" loading="lazy"></figure><figure><img src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/ce2babc6-3c0c-4cc0-9c91-c1f330b3c3e4/IMG_1729.jpg" alt="Recent Level 5 project" loading="lazy"></figure><figure><img src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/1570aa4c-9ae8-4ba6-b37c-3e3f0f8896b0/IMG_0024.png" alt="Recent Level 5 project" loading="lazy"></figure><figure><img src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/d10620af-6e85-4eb2-862f-a1c51ef57bbf/7290472019980090877.JPG" alt="Recent Level 5 project" loading="lazy"></figure></div></section>
+<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real jobs by our crew, right here around Tulsa.</p></div><div class="track"><figure><img src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/1f58ac94-f816-4ad9-8def-a19f92e397a0/IMG_0023.png" alt="Recent Level 5 project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/ce2babc6-3c0c-4cc0-9c91-c1f330b3c3e4/IMG_1729.jpg" alt="Recent Level 5 project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/1570aa4c-9ae8-4ba6-b37c-3e3f0f8896b0/IMG_0024.png" alt="Recent Level 5 project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/d10620af-6e85-4eb2-862f-a1c51ef57bbf/7290472019980090877.JPG" alt="Recent Level 5 project" loading="lazy" onerror="this.parentNode.remove()"></figure></div></section>
 <section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What Tulsa<br>is saying</h2></div><div class="quotes"><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“It’s hard to find contractors you can trust, but Level 5 definitely earned my business.”</blockquote><cite>Saul Antonio Gutierrez<span>Electrical work</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“The work was clean, efficient, and priced fairly.”</blockquote><cite>Saul Antonio Gutierrez<span>Electrical work</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“When the project was completed, they left everything orderly and cleaned up after themselves.”</blockquote><cite>Google reviewer<span>Two projects</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“The electrician was professional, explained everything clearly, and made sure I understood my options before doing anything.”</blockquote><cite>Saul Antonio Gutierrez<span>Electrical work</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Might I add that they beat the prices of the other electricians around.”</blockquote><cite>Google reviewer<span>Two projects</span></cite></figure></div></div></section>
-<section class="spot"><div class="wrap"><div class="pic rv" style="background-image:url(https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/d10620af-6e85-4eb2-862f-a1c51ef57bbf/7290472019980090877.JPG)" role="img" aria-label="The Level 5 Electric crew"></div><div class="rv"><span class="tag">The crew</span><blockquote>“You can tell they really care about doing the job right, not just rushing through it.”</blockquote><p class="who">Saul Antonio Gutierrez<span>Google review</span></p></div></div></section>
+<section class="spot"><div class="wrap"><img class="pic rv" src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/d10620af-6e85-4eb2-862f-a1c51ef57bbf/7290472019980090877.JPG" alt="The Level 5 Electric crew" loading="lazy" onerror="this.closest(&quot;.wrap&quot;).style.gridTemplateColumns=&quot;1fr&quot;;this.remove()"><div class="rv"><span class="tag">The crew</span><blockquote>“You can tell they really care about doing the job right, not just rushing through it.”</blockquote><p class="who">Saul Antonio Gutierrez<span>Google review</span></p></div></div></section>
 
 <div class="marq" aria-hidden="true"><div class="in"><span>Tulsa</span><span>Surrounding communities</span><span>Oklahoma</span><span>Arkansas</span><span>Tulsa</span><span>Surrounding communities</span><span>Oklahoma</span><span>Arkansas</span></div></div>
 <section class="wrap area" style="grid-template-columns:1fr"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Surrounding communities</span><span>Oklahoma</span><span>Arkansas</span></div><p class="note">Not sure if we cover you? Just call.</p></div></section>

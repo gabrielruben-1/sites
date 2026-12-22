@@ -59,7 +59,7 @@ h3{font-size:25px;line-height:1.1}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .proof div{padding:26px 24px;border-left:1px solid color-mix(in srgb,var(--on) 22%,transparent);font:600 16px/1.25 "Source Sans 3",sans-serif}
 .proof div:first-child{border-left:0;padding-left:0}
-.proof b{display:block;font:700 32px/1.05 var(--d),sans-serif;;margin-bottom:4px}
+.proof b{display:block;font:700 clamp(21px,5.6vw,32px)/1.05 var(--d),sans-serif;overflow-wrap:anywhere;;margin-bottom:4px}
 /* services */
 .svc{padding:120px 0 100px}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
@@ -171,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 /* spotlight */
 .spot{background:var(--paper2);padding:120px 0}
 .spot .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.spot .pic{aspect-ratio:4/5;border-radius:12px;background:var(--plate) center 15%/cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.spot .pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border-radius:12px;background:var(--plate);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .spot .pic.wide{aspect-ratio:4/3}
 .spot blockquote{font:700 clamp(28px,3.2vw,42px)/1.15 var(--d),sans-serif;margin:22px 0}
 .spot .who{font-weight:600}.spot .who span{display:block;font-weight:400;color:var(--mute2)}
@@ -190,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .hero .wrap{grid-template-columns:1fr;padding:120px 0 56px}
  .badge{justify-self:start;width:auto;display:flex;align-items:center;gap:18px;padding:18px 22px}
  .badge b{font-size:56px}.badge .stars{margin:0 0 4px}.badge .g{display:none}
- .proof .wrap{grid-template-columns:1fr 1fr}
+ .proof .wrap{grid-template-columns:1fr 1fr!important}
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
@@ -211,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="#" aria-label="Tulsa Christian Bros Painting home"><img class="chip" src="https://tcbpainters.com/wp-content/uploads/2026/02/TCB-Painters-Gold-Package.webp" alt="Tulsa Christian Bros Painting" height="46"></a>
+<a class="logo" href="#" aria-label="Tulsa Christian Bros Painting home"><img class="chip" src="https://tcbpainters.com/wp-content/uploads/2026/02/TCB-Painters-Gold-Package.webp" alt="Tulsa Christian Bros Painting" height="46" onerror="this.outerHTML='<span class=&quot;lt&quot;>TCB Painters</span>'"></a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
 <a class="tel" href="tel:+19182823216"><span>Call us</span>(918) 282-3216</a>
 </div></header>
@@ -224,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <a class="badge" href="#reviews" aria-label="Rated 4.6 out of 5 by 544 Google reviewers"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.66 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.68 3.7 14.55 2.75 12 2.75 6.9 2.75 2.75 6.9 2.75 12S6.9 21.25 12 21.25c5.33 0 8.86-3.75 8.86-9.02 0-.6-.07-1.06-.16-1.53z"/></svg><b><span data-count="4.6">4.6</span></b><div><div class="stars" style="font-size:15px;letter-spacing:0">out of 5 stars</div><small>from 544 Google reviews</small></div></a>
 </div></section>
 
-<section class="proof" aria-label="Why TCB Painters"><div class="wrap"><div><b><span data-count="20">20</span>+ years</b>Professional painting experience</div><div><b>Licensed</b>Fully licensed and insured</div><div><b>Warranties</b>Up to 6-year inspected warranty</div><div><b>Gives back</b>A free painting project every month</div></div></section>
+<section class="proof" aria-label="Why TCB Painters"><div class="wrap" style="grid-template-columns:repeat(4,1fr)"><div><b><span data-count="20">20</span>+ years</b>Professional painting experience</div><div><b>Licensed</b>Fully licensed and insured</div><div><b>Warranties</b>Up to 6-year inspected warranty</div><div><b>Gives back</b>A free painting project every month</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">Interior, exterior and commercial painting with over 20 years of experience, free estimates and transparent, detailed quotes.</p></div>
 <ul><li class="rv"><h3>Exterior painting</h3><p>House painting, siding repair and installation.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Interior painting</h3><p>Walls, cabinets, drywall repair and wallpaper.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Commercial painting</h3><p>Commercial buildings across the region.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Wood rot repair</h3><p>Dry rot repair on siding and trim.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Staining &amp; power washing</h3><p>Wood staining and pressure washing.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Color consulting</h3><p>Help choosing the right colors.</p><a href="#contact">Get a quote</a></li></ul></div></section>
@@ -233,7 +233,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <div class="stage"><span class="num" aria-hidden="true">01</span><svg class="scn" viewBox="0 0 600 440" role="img" aria-hidden="true"><rect x="60" y="80" width="480" height="300" class="oldwall"/><rect class="stripe2" data-i="0" x="60" y="80" width="80" height="300"/><rect class="stripe2" data-i="1" x="140" y="80" width="80" height="300"/><rect class="stripe2" data-i="2" x="220" y="80" width="80" height="300"/><rect class="stripe2" data-i="3" x="300" y="80" width="80" height="300"/><rect class="stripe2" data-i="4" x="380" y="80" width="80" height="300"/><rect class="stripe2" data-i="5" x="460" y="80" width="80" height="300"/><rect x="60" y="80" width="480" height="300" class="frame"/>
 <g class="roller"><rect x="-38" y="-14" width="76" height="28" rx="12" class="rhead"/><path d="M0 14 V60" class="handle"/></g><line x1="20" y1="400" x2="580" y2="400" class="gnd"/></svg></div>
 </div></section>
-<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real jobs by our crew, right here around Tulsa.</p></div><div class="track"><figure><img src="https://tcbpainters.com/wp-content/uploads/2025/11/Tulsa-Christian-Brothers-Painting-Work-1.webp" alt="Recent TCB Painters project" loading="lazy"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/01/Tulsa-Privacy-Fence-Contractors-Before.webp" alt="Recent TCB Painters project" loading="lazy"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/01/Tulsa-Garage-Door-Painting-Before.webp" alt="Recent TCB Painters project" loading="lazy"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/02/Top-Rated-Interior-Painters-in-Tulsa-1.webp" alt="Recent TCB Painters project" loading="lazy"></figure></div></section>
+<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real jobs by our crew, right here around Tulsa.</p></div><div class="track"><figure><img src="https://tcbpainters.com/wp-content/uploads/2025/11/Tulsa-Christian-Brothers-Painting-Work-1.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/01/Tulsa-Privacy-Fence-Contractors-Before.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/01/Tulsa-Garage-Door-Painting-Before.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/02/Top-Rated-Interior-Painters-in-Tulsa-1.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure></div></section>
 <section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What Tulsa<br>is saying</h2><div class="score"><b>4.6</b><span>out of 5<br>544 reviews on Google</span></div></div><div class="quotes"><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Our home looks absolutely incredible, and we are genuinely in love with it all over again!”</blockquote><cite>Tesha Sisco<span>Whole-house paint</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“From start to finish, the entire process was smooth, professional, and such a positive experience.”</blockquote><cite>Tesha Sisco<span>Siding and paint</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“The men that painted the house deserve kuddos as they worked in 90-100+ heat.”</blockquote><cite>leanna loucks<span>Exterior paint after hail</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Our project manager, Micah, was absolutely wonderful.”</blockquote><cite>Tesha Sisco<span>Siding and paint</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They made what could have been a stressful project feel easy and enjoyable.”</blockquote><cite>Tesha Sisco<span>Whole-house paint</span></cite></figure></div></div></section>
 
 

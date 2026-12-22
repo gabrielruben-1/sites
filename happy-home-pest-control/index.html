@@ -59,7 +59,7 @@ h3{font-size:25px;line-height:1.1}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .proof div{padding:26px 24px;border-left:1px solid color-mix(in srgb,var(--on) 22%,transparent);font:600 16px/1.25 "Source Sans 3",sans-serif}
 .proof div:first-child{border-left:0;padding-left:0}
-.proof b{display:block;font:900 32px/1.05 var(--d),sans-serif;;margin-bottom:4px}
+.proof b{display:block;font:900 clamp(21px,5.6vw,32px)/1.05 var(--d),sans-serif;overflow-wrap:anywhere;;margin-bottom:4px}
 /* services */
 .svc{padding:120px 0 100px}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
@@ -171,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 /* spotlight */
 .spot{background:var(--paper2);padding:120px 0}
 .spot .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.spot .pic{aspect-ratio:4/5;border-radius:12px;background:var(--plate) center 15%/cover;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.spot .pic{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border-radius:12px;background:var(--plate);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .spot .pic.wide{aspect-ratio:4/3}
 .spot blockquote{font:900 clamp(28px,3.2vw,42px)/1.15 var(--d),sans-serif;margin:22px 0}
 .spot .who{font-weight:600}.spot .who span{display:block;font-weight:400;color:var(--mute2)}
@@ -190,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .hero .wrap{grid-template-columns:1fr;padding:120px 0 56px}
  .badge{justify-self:start;width:auto;display:flex;align-items:center;gap:18px;padding:18px 22px}
  .badge b{font-size:56px}.badge .stars{margin:0 0 4px}.badge .g{display:none}
- .proof .wrap{grid-template-columns:1fr 1fr}
+ .proof .wrap{grid-template-columns:1fr 1fr!important}
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
@@ -211,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="#" aria-label="Happy Home Pest Control home"><img class="chip" src="https://happyhomepest.com/wp-content/uploads/2020/04/ProsofPestLogos_Happy-Home.png" alt="Happy Home Pest Control" height="46"></a>
+<a class="logo" href="#" aria-label="Happy Home Pest Control home"><img class="chip" src="https://happyhomepest.com/wp-content/uploads/2020/04/ProsofPestLogos_Happy-Home.png" alt="Happy Home Pest Control" height="46" onerror="this.outerHTML='<span class=&quot;lt&quot;>Happy Home</span>'"></a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
 <a class="tel" href="tel:+19188062025"><span>Call us</span>(918) 806-2025</a>
 </div></header>
@@ -224,7 +224,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 
 </div></section>
 
-<section class="proof" aria-label="Why Happy Home"><div class="wrap"><div><b>Pet safe</b>Organically derived, clinic-grade products</div><div><b>Expert-led</b>Owner trained in entomology and pest management</div><div><b>Vetted</b>Background-checked, drug-tested staff</div><div><b>From $45</b>Home+ plans per month</div></div></section>
+<section class="proof" aria-label="Why Happy Home"><div class="wrap" style="grid-template-columns:repeat(4,1fr)"><div><b>Pet safe</b>Organically derived, clinic-grade products</div><div><b>Expert-led</b>Owner trained in entomology and pest management</div><div><b>Vetted</b>Background-checked, drug-tested staff</div><div><b>From $45</b>Home+ plans per month</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">Family and pet friendly pest control for Tulsa homes and businesses, with brown recluse included and plans starting at $45 a month.</p></div>
 <ul><li class="rv"><h3>General pest control</h3><p>Ants, spiders, roaches, wasps, mice and more.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Termite protection</h3><p>Included in our Complete plan.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Mosquito, tick &amp; flea</h3><p>Yard treatments in the Property+ plan.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Bed bugs</h3><p>Dedicated bed bug treatment.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Mole control</h3><p>Get moles out of your yard.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Commercial</h3><p>Pest control for businesses.</p><a href="#contact">Get a quote</a></li></ul></div></section>
