@@ -65,11 +65,19 @@ h3{font-size:25px;line-height:1.1}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
 .head2 p{font-size:19px;color:var(--mute2);max-width:470px}
 .svc ul{list-style:none;border-top:2px solid var(--ink)}
-.svc li{display:grid;grid-template-columns:1fr 1.25fr auto;gap:32px;align-items:center;padding:26px 0;border-bottom:1px solid #cfcdc7;transition:padding .3s}
+.svc li{display:grid;grid-template-columns:56px 1fr 1.25fr 48px;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid #cfcdc7;transition:padding .35s,background .35s;position:relative}
+.svc li .n{font:600 14px "Source Sans 3",sans-serif;color:var(--mute2);letter-spacing:.05em}
+.svc li .go{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;text-decoration:none;font-size:20px;box-shadow:inset 0 0 0 1.5px #cfcdc7;transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.svc li:hover .go{background:var(--acc);color:var(--on);box-shadow:none;transform:rotate(-45deg)}
+.svc .more{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px;flex-wrap:wrap}
+.svc .more p{color:var(--mute2);font-size:18px}
+.peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transition:opacity .25s;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.peek img{width:100%;height:100%;object-fit:cover}
+.peek.on{opacity:1}
 .svc li:hover{padding-left:12px}
 .svc li h3{font-size:30px;text-transform:uppercase}
 .svc li p{color:var(--mute2)}
-.svc li a{font:600 15px "Source Sans 3",sans-serif;text-decoration:none;white-space:nowrap;border-bottom:2px solid var(--acc);padding-bottom:2px}
+
 /* signature scene */
 .sig{background:var(--ink);color:#fff;position:relative}
 .sig .inner{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:100px 0}
@@ -108,7 +116,9 @@ h3{font-size:25px;line-height:1.1}
 .quotes{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
 .q{background:#fff;padding:34px 32px;display:flex;flex-direction:column;gap:20px;border-radius:6px;transition:transform .3s}
 .q:hover{transform:translateY(-4px)}
-.q:first-child{background:var(--ink);color:#fff;grid-row:span 2}
+.q:first-child{background:var(--ink);color:#fff;grid-row:span 2;position:relative;overflow:hidden;isolation:isolate}
+.q:first-child .qbg{position:absolute;inset:0;z-index:-1;background:center/cover;opacity:.55}
+.q:first-child .qbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 92%,transparent) 20%,color-mix(in srgb,var(--ink) 55%,transparent) 100%)}
 .q:first-child blockquote{font:800 clamp(26px,2.6vw,34px)/1.18 var(--d),sans-serif}
 .q blockquote{font-size:18px;line-height:1.55}
 .q .st{color:var(--acc2);letter-spacing:3px;font-size:15px}.q:first-child .st{color:var(--acc)}
@@ -127,6 +137,7 @@ h3{font-size:25px;line-height:1.1}
 .towns span{font:500 15px "Source Sans 3",sans-serif;padding:9px 16px;background:#fff;border-radius:40px}
 .towns span:first-child{background:var(--ink);color:var(--acc)}
 .area .note{margin-top:22px;color:var(--mute2)}
+.map{margin-top:26px;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--paper2);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}.map iframe{width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
 details{border-bottom:1px solid #cfcdc7;padding:20px 0}
 details:first-of-type{border-top:2px solid var(--ink);margin-top:30px}
 summary{font:800 22px/1.2 var(--d),sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
@@ -152,6 +163,9 @@ form .btn{justify-content:center}
 .ok{grid-column:1/-1;color:var(--acc);font-weight:600;display:none}
 footer{background:color-mix(in srgb,var(--ink) 85%,#000);color:var(--mute);padding:40px 0 110px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .fw{display:block;margin-bottom:34px;overflow:hidden}
+footer .mark{font:800 clamp(64px,14vw,210px)/.85 var(--d),sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 55%,transparent);white-space:nowrap;letter-spacing:-.02em}
+footer{padding-top:70px!important}
 .callbar{display:none}
 .rv{opacity:1}
 /* recent work: horizontal scroll gallery */
@@ -196,7 +210,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
- .svc li{grid-template-columns:1fr;gap:8px}
+ .svc li{grid-template-columns:40px 1fr 44px;gap:6px 14px}.svc li p{grid-column:2/3}.svc li .go{grid-row:1/3;grid-column:3}
  .quotes{grid-template-columns:1fr}.q:first-child{grid-row:auto}
  .svc,.rev,.team,.area,.contact{padding:84px 0}
 }
@@ -229,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <section class="proof" aria-label="Why Tulsa Auto Gems"><div class="wrap" style="grid-template-columns:repeat(4,1fr)"><div><b>Since 2004</b>Family-owned in Tulsa</div><div><b>Specialists</b>Honda, Acura, Toyota and Lexus</div><div><b>OEM quality</b>Quality parts on every repair</div><div><b>Honest</b>Straight answers on what your car needs</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">Specializing in Honda, Acura, Toyota and Lexus, with honest diagnostics, OEM-quality parts and a family-owned shop that treats your car like its own.</p></div>
-<ul><li class="rv"><h3>Timing belts</h3><p>Timing belts, water pumps and interference engine work.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Brakes &amp; suspension</h3><p>Pads, rotors, shocks, struts and alignment.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>AC &amp; climate</h3><p>Fast AC diagnosis and repair for Oklahoma summers.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Electrical</h3><p>Batteries, alternators, starters and diagnostics.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Engine performance</h3><p>Tune-ups, diagnostics and fuel system service.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Maintenance</h3><p>Oil changes, fluids, belts, hoses and inspections.</p><a href="#contact">Get a quote</a></li></ul></div></section>
+<ul><li class="rv"><span class="n">01</span><h3>Timing belts</h3><p>Timing belts, water pumps and interference engine work.</p><a href="#contact" class="go" aria-label="Get a quote for Timing belts">→</a></li><li class="rv"><span class="n">02</span><h3>Brakes &amp; suspension</h3><p>Pads, rotors, shocks, struts and alignment.</p><a href="#contact" class="go" aria-label="Get a quote for Brakes &amp; suspension">→</a></li><li class="rv"><span class="n">03</span><h3>AC &amp; climate</h3><p>Fast AC diagnosis and repair for Oklahoma summers.</p><a href="#contact" class="go" aria-label="Get a quote for AC &amp; climate">→</a></li><li class="rv"><span class="n">04</span><h3>Electrical</h3><p>Batteries, alternators, starters and diagnostics.</p><a href="#contact" class="go" aria-label="Get a quote for Electrical">→</a></li><li class="rv"><span class="n">05</span><h3>Engine performance</h3><p>Tune-ups, diagnostics and fuel system service.</p><a href="#contact" class="go" aria-label="Get a quote for Engine performance">→</a></li><li class="rv"><span class="n">06</span><h3>Maintenance</h3><p>Oil changes, fluids, belts, hoses and inspections.</p><a href="#contact" class="go" aria-label="Get a quote for Maintenance">→</a></li></ul><div class="more rv"><p>Not sure what you need? We will take a look and tell you straight.</p><a class="btn btn-a" href="#contact">Get a free quote</a></div></div></section>
 <section class="sig" id="how" data-trade="auto"><div class="wrap inner">
 <div><h2>From check engine to road ready</h2><p class="hint">Scroll and watch it come back to life.</p><ol class="stp"><li><h3>Diagnose</h3><p>We find out what is actually wrong.</p></li><li><h3>Straight answer</h3><p>What it needs, what it costs, before we start.</p></li><li><h3>Repair</h3><p>Done right with quality parts.</p></li><li><h3>Road ready</h3><p>Tested and back to you.</p></li></ol><div class="bar"><i></i></div></div>
 <div class="stage"><span class="num" aria-hidden="true">01</span><svg class="scn" viewBox="0 0 600 440" role="img" aria-hidden="true"><path d="M126 330 A190 190 0 1 1 474 330" class="dialbg"/><path d="M126 330 A190 190 0 1 1 474 330" class="dial" pathLength="100"/><line x1="300" y1="80" x2="300" y2="104" class="tick" transform="rotate(-120 300 260)"/><line x1="300" y1="80" x2="300" y2="104" class="tick" transform="rotate(-96 300 260)"/><line x1="300" y1="80" x2="300" y2="104" class="tick" transform="rotate(-72 300 260)"/><line x1="300" y1="80" x2="300" y2="104" class="tick" transform="rotate(-48 300 260)"/><line x1="300" y1="80" x2="300" y2="104" class="tick" transform="rotate(-24 300 260)"/><line x1="300" y1="80" x2="300" y2="104" class="tick" transform="rotate(0 300 260)"/><line x1="300" y1="80" x2="300" y2="104" class="tick" transform="rotate(24 300 260)"/><line x1="300" y1="80" x2="300" y2="104" class="tick" transform="rotate(48 300 260)"/><line x1="300" y1="80" x2="300" y2="104" class="tick" transform="rotate(72 300 260)"/><line x1="300" y1="80" x2="300" y2="104" class="tick" transform="rotate(96 300 260)"/><line x1="300" y1="80" x2="300" y2="104" class="tick" transform="rotate(120 300 260)"/>
@@ -237,11 +251,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <text x="300" y="370" class="tlab" text-anchor="middle">ROAD READY</text></svg></div>
 </div></section>
 <section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real repairs from our shop on E 38th St.</p></div><div class="track"><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems6.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems2.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems1.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems4.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems3.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tulsaautogems.com/Pics/Tulsa-Auto-Gems5.png" alt="Recent Tulsa Auto Gems project" loading="lazy" onerror="this.parentNode.remove()"></figure></div></section>
-<section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What Tulsa<br>is saying</h2><div class="score"><b>5.0</b><span>★★★★★<br>59 reviews on Google</span></div></div><div class="quotes"><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Tulsa auto gems fixed my ac in my 2010 honda crv at a fair price and quickly.”</blockquote><cite>Rosemary Daugherty<span>Google review · 3 months ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“My company uses them for our maintenance on our fleet and they are honest and fair priced!”</blockquote><cite>Justin Garcia<span>Google review</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Highly recommended for anyone seeking reliable and budget-friendly auto repairs.”</blockquote><cite>Ravi Mallappa<span>Google review · 2 years ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They were very professional and very detailed oriented and the prices are really fair.”</blockquote><cite>Patti Epley<span>Google review</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They are excellent mechanics who are fair, kind, honest, efficient and very detailed!”</blockquote><cite>Rodna Epley<span>Google review</span></cite></figure></div></div></section>
+<section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What Tulsa<br>is saying</h2><div class="score"><b>5.0</b><span>★★★★★<br>59 reviews on Google</span></div></div><div class="quotes"><figure class="q rv"><div class="qbg" style="background-image:url(https://tulsaautogems.com/Pics/Tulsa-Auto-Gems6.png)"></div><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Tulsa auto gems fixed my ac in my 2010 honda crv at a fair price and quickly.”</blockquote><cite>Rosemary Daugherty<span>Google review · 3 months ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“My company uses them for our maintenance on our fleet and they are honest and fair priced!”</blockquote><cite>Justin Garcia<span>Google review</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Highly recommended for anyone seeking reliable and budget-friendly auto repairs.”</blockquote><cite>Ravi Mallappa<span>Google review · 2 years ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They were very professional and very detailed oriented and the prices are really fair.”</blockquote><cite>Patti Epley<span>Google review</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They are excellent mechanics who are fair, kind, honest, efficient and very detailed!”</blockquote><cite>Rodna Epley<span>Google review</span></cite></figure></div></div></section>
 
 
-<div class="marq" aria-hidden="true"><div class="in"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span></div></div>
-<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span></div><p class="note">Not sure if we cover you? Just call.</p></div><div class="rv"><h2>Questions</h2><details><summary>How long have you been open?</summary><p>We are a family-owned shop, here since 2004.</p></details><details><summary>Which cars do you specialize in?</summary><p>Honda, Acura, Toyota and Lexus.</p></details></div></section>
+<div class="marq" aria-hidden="true"><div class="in"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span></div></div>
+<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span></div><p class="note">7739 E 38th St # A, Tulsa, OK 74145 Not sure if we cover you? Just call.</p><div class="map rv"><iframe title="Map to Tulsa Auto Gems" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Tulsa%20Auto%20Gems%2C%207739%20E%2038th%20St%20%23%20A%2C%20Tulsa%2C%20OK%2074145&z=12&output=embed"></iframe></div></div><div class="rv"><h2>Questions</h2><details><summary>How long have you been open?</summary><p>We are a family-owned shop, here since 2004.</p></details><details><summary>Which cars do you specialize in?</summary><p>Honda, Acura, Toyota and Lexus.</p></details></div></section>
 <section class="contact" id="contact"><div class="wrap">
 <div><h2 class="rv">Get your<br><span>free quote</span></h2>
 <a class="big" href="tel:+19188149030">(918) 814-9030</a>
@@ -255,7 +269,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <p class="ok">Got it. On your live site, this request goes straight to your inbox.</p></form>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Tulsa Auto Gems · Tulsa, OK</span><span>© 2026 Tulsa Auto Gems</span></div></footer>
+<footer><div class="wrap fw"><div class="mark" aria-hidden="true">Tulsa Auto Gems</div></div><div class="wrap"><span>Tulsa Auto Gems · 7739 E 38th St # A, Tulsa, OK 74145</span><a href="tel:+19188149030" style="color:inherit">(918) 814-9030</a><span>© 2026 Tulsa Auto Gems</span></div></footer>
 <div class="callbar"><a class="btn btn-g" href="tel:+19188149030">Call now</a><a class="btn btn-a" href="#contact">Free quote</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -307,6 +321,7 @@ var mm=gsap.matchMedia();
 mm.add('(min-width:961px)',function(){ScrollTrigger.create({trigger:sig,start:'top top',end:'+=180%',pin:true,scrub:.6,onUpdate:function(s){upd(s.progress)}})});
 mm.add('(max-width:960px)',function(){ScrollTrigger.create({trigger:'.scn',start:'top 85%',end:'bottom 35%',scrub:.6,onUpdate:function(s){upd(s.progress)}})});
 upd(0);
+if(matchMedia('(hover:hover)').matches&&document.querySelector('.svc li[data-img]')){var pk=document.createElement('div');pk.className='peek';pk.innerHTML='<img alt="">';document.body.appendChild(pk);gsap.set(pk,{xPercent:-50,yPercent:-50});var pim=pk.firstChild;var qx=gsap.quickTo(pk,'x',{duration:.45,ease:'power3'}),qy=gsap.quickTo(pk,'y',{duration:.45,ease:'power3'});document.querySelectorAll('.svc li[data-img]').forEach(function(li){li.addEventListener('mouseenter',function(){pim.src=li.dataset.img;pk.classList.add('on')});li.addEventListener('mouseleave',function(){pk.classList.remove('on')});li.addEventListener('mousemove',function(e){qx(e.clientX+170);qy(e.clientY)})})}
 var tr=document.querySelector('.track');
 if(tr)mm.add('(min-width:961px)',function(){var dist=function(){return Math.max(0,tr.scrollWidth-innerWidth)};gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'.work',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:.6,invalidateOnRefresh:true}})});
 })();

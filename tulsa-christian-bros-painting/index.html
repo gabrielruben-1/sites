@@ -65,11 +65,19 @@ h3{font-size:25px;line-height:1.1}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
 .head2 p{font-size:19px;color:var(--mute2);max-width:470px}
 .svc ul{list-style:none;border-top:2px solid var(--ink)}
-.svc li{display:grid;grid-template-columns:1fr 1.25fr auto;gap:32px;align-items:center;padding:26px 0;border-bottom:1px solid #cfcdc7;transition:padding .3s}
+.svc li{display:grid;grid-template-columns:56px 1fr 1.25fr 48px;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid #cfcdc7;transition:padding .35s,background .35s;position:relative}
+.svc li .n{font:600 14px "Source Sans 3",sans-serif;color:var(--mute2);letter-spacing:.05em}
+.svc li .go{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;text-decoration:none;font-size:20px;box-shadow:inset 0 0 0 1.5px #cfcdc7;transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.svc li:hover .go{background:var(--acc);color:var(--on);box-shadow:none;transform:rotate(-45deg)}
+.svc .more{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px;flex-wrap:wrap}
+.svc .more p{color:var(--mute2);font-size:18px}
+.peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transition:opacity .25s;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.peek img{width:100%;height:100%;object-fit:cover}
+.peek.on{opacity:1}
 .svc li:hover{padding-left:12px}
 .svc li h3{font-size:30px;}
 .svc li p{color:var(--mute2)}
-.svc li a{font:600 15px "Source Sans 3",sans-serif;text-decoration:none;white-space:nowrap;border-bottom:2px solid var(--acc);padding-bottom:2px}
+
 /* signature scene */
 .sig{background:var(--ink);color:#fff;position:relative}
 .sig .inner{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:100px 0}
@@ -108,7 +116,9 @@ h3{font-size:25px;line-height:1.1}
 .quotes{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
 .q{background:#fff;padding:34px 32px;display:flex;flex-direction:column;gap:20px;border-radius:6px;transition:transform .3s}
 .q:hover{transform:translateY(-4px)}
-.q:first-child{background:var(--ink);color:#fff;grid-row:span 2}
+.q:first-child{background:var(--ink);color:#fff;grid-row:span 2;position:relative;overflow:hidden;isolation:isolate}
+.q:first-child .qbg{position:absolute;inset:0;z-index:-1;background:center/cover;opacity:.55}
+.q:first-child .qbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 92%,transparent) 20%,color-mix(in srgb,var(--ink) 55%,transparent) 100%)}
 .q:first-child blockquote{font:700 clamp(26px,2.6vw,34px)/1.18 var(--d),sans-serif}
 .q blockquote{font-size:18px;line-height:1.55}
 .q .st{color:var(--acc2);letter-spacing:3px;font-size:15px}.q:first-child .st{color:var(--acc)}
@@ -127,6 +137,7 @@ h3{font-size:25px;line-height:1.1}
 .towns span{font:500 15px "Source Sans 3",sans-serif;padding:9px 16px;background:#fff;border-radius:40px}
 .towns span:first-child{background:var(--ink);color:var(--acc)}
 .area .note{margin-top:22px;color:var(--mute2)}
+.map{margin-top:26px;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--paper2);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}.map iframe{width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
 details{border-bottom:1px solid #cfcdc7;padding:20px 0}
 details:first-of-type{border-top:2px solid var(--ink);margin-top:30px}
 summary{font:700 22px/1.2 var(--d),sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
@@ -152,6 +163,9 @@ form .btn{justify-content:center}
 .ok{grid-column:1/-1;color:var(--acc);font-weight:600;display:none}
 footer{background:color-mix(in srgb,var(--ink) 85%,#000);color:var(--mute);padding:40px 0 110px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .fw{display:block;margin-bottom:34px;overflow:hidden}
+footer .mark{font:700 clamp(64px,14vw,210px)/.85 var(--d),sans-serif;;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 55%,transparent);white-space:nowrap;letter-spacing:-.02em}
+footer{padding-top:70px!important}
 .callbar{display:none}
 .rv{opacity:1}
 /* recent work: horizontal scroll gallery */
@@ -196,7 +210,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
- .svc li{grid-template-columns:1fr;gap:8px}
+ .svc li{grid-template-columns:40px 1fr 44px;gap:6px 14px}.svc li p{grid-column:2/3}.svc li .go{grid-row:1/3;grid-column:3}
  .quotes{grid-template-columns:1fr}.q:first-child{grid-row:auto}
  .svc,.rev,.team,.area,.contact{padding:84px 0}
 }
@@ -229,18 +243,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <section class="proof" aria-label="Why TCB Painters"><div class="wrap" style="grid-template-columns:repeat(4,1fr)"><div><b><span data-count="20">20</span>+ years</b>Professional painting experience</div><div><b>Licensed</b>Fully licensed and insured</div><div><b>Warranties</b>Up to 6-year inspected warranty</div><div><b>Gives back</b>A free painting project every month</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">Interior, exterior and commercial painting with over 20 years of experience, free estimates and transparent, detailed quotes.</p></div>
-<ul><li class="rv"><h3>Exterior painting</h3><p>House painting, siding repair and installation.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Interior painting</h3><p>Walls, cabinets, drywall repair and wallpaper.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Commercial painting</h3><p>Commercial buildings across the region.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Wood rot repair</h3><p>Dry rot repair on siding and trim.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Staining &amp; power washing</h3><p>Wood staining and pressure washing.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Color consulting</h3><p>Help choosing the right colors.</p><a href="#contact">Get a quote</a></li></ul></div></section>
+<ul><li class="rv"><span class="n">01</span><h3>Exterior painting</h3><p>House painting, siding repair and installation.</p><a href="#contact" class="go" aria-label="Get a quote for Exterior painting">→</a></li><li class="rv"><span class="n">02</span><h3>Interior painting</h3><p>Walls, cabinets, drywall repair and wallpaper.</p><a href="#contact" class="go" aria-label="Get a quote for Interior painting">→</a></li><li class="rv"><span class="n">03</span><h3>Commercial painting</h3><p>Commercial buildings across the region.</p><a href="#contact" class="go" aria-label="Get a quote for Commercial painting">→</a></li><li class="rv"><span class="n">04</span><h3>Wood rot repair</h3><p>Dry rot repair on siding and trim.</p><a href="#contact" class="go" aria-label="Get a quote for Wood rot repair">→</a></li><li class="rv"><span class="n">05</span><h3>Staining &amp; power washing</h3><p>Wood staining and pressure washing.</p><a href="#contact" class="go" aria-label="Get a quote for Staining &amp; power washing">→</a></li><li class="rv"><span class="n">06</span><h3>Color consulting</h3><p>Help choosing the right colors.</p><a href="#contact" class="go" aria-label="Get a quote for Color consulting">→</a></li></ul><div class="more rv"><p>Not sure what you need? We will take a look and tell you straight.</p><a class="btn btn-a" href="#contact">Get a free quote</a></div></div></section>
 <section class="sig" id="how" data-trade="paint"><div class="wrap inner">
 <div><h2>How your walls get a fresh look</h2><p class="hint">Scroll and watch the color go on.</p><ol class="stp"><li><h3>Free estimate</h3><p>Free estimates, with same-day estimates available.</p></li><li><h3>Prep</h3><p>Furniture covered, surfaces patched and taped.</p></li><li><h3>Paint</h3><p>Clean lines and even coats, inside or out.</p></li><li><h3>Walkthrough</h3><p>We check every wall with you before we call it done.</p></li></ol><div class="bar"><i></i></div></div>
 <div class="stage"><span class="num" aria-hidden="true">01</span><svg class="scn" viewBox="0 0 600 440" role="img" aria-hidden="true"><rect x="60" y="80" width="480" height="300" class="oldwall"/><rect class="stripe2" data-i="0" x="60" y="80" width="80" height="300"/><rect class="stripe2" data-i="1" x="140" y="80" width="80" height="300"/><rect class="stripe2" data-i="2" x="220" y="80" width="80" height="300"/><rect class="stripe2" data-i="3" x="300" y="80" width="80" height="300"/><rect class="stripe2" data-i="4" x="380" y="80" width="80" height="300"/><rect class="stripe2" data-i="5" x="460" y="80" width="80" height="300"/><rect x="60" y="80" width="480" height="300" class="frame"/>
 <g class="roller"><rect x="-38" y="-14" width="76" height="28" rx="12" class="rhead"/><path d="M0 14 V60" class="handle"/></g><line x1="20" y1="400" x2="580" y2="400" class="gnd"/></svg></div>
 </div></section>
 <section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real jobs by our crew, right here around Tulsa.</p></div><div class="track"><figure><img src="https://tcbpainters.com/wp-content/uploads/2025/11/Tulsa-Christian-Brothers-Painting-Work-1.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/01/Tulsa-Privacy-Fence-Contractors-Before.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/01/Tulsa-Garage-Door-Painting-Before.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/02/Top-Rated-Interior-Painters-in-Tulsa-1.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure></div></section>
-<section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What Tulsa<br>is saying</h2><div class="score"><b>4.6</b><span>out of 5<br>544 reviews on Google</span></div></div><div class="quotes"><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“The crew that came to paint were very professional, organized, and communicative.”</blockquote><cite>Jamie Gilbert<span>Google review · 4 months ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Communication with our project manager was great and the workmanship was excellent.”</blockquote><cite>Steve Dodge<span>Google review · a month ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“My patio looks new and the repaired sheetrock in my living room and ceiling looks beautiful!”</blockquote><cite>Linda Johnson<span>Google review · a week ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They made the house look new and fresh again and cleaned up thoroughly after completion.”</blockquote><cite>Leanna Loucks<span>Google review · 5 months ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“He clearly explained the process, arrived on time each day, and meticulously ensured a high-quality finish.”</blockquote><cite>Robert Smith<span>Google review · 2 years ago</span></cite></figure></div></div></section>
+<section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What Tulsa<br>is saying</h2><div class="score"><b>4.6</b><span>out of 5<br>544 reviews on Google</span></div></div><div class="quotes"><figure class="q rv"><div class="qbg" style="background-image:url(https://tcbpainters.com/wp-content/uploads/2025/11/Tulsa-Christian-Brothers-Painting-Work-1.webp)"></div><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“The crew that came to paint were very professional, organized, and communicative.”</blockquote><cite>Jamie Gilbert<span>Google review · 4 months ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Communication with our project manager was great and the workmanship was excellent.”</blockquote><cite>Steve Dodge<span>Google review · a month ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“My patio looks new and the repaired sheetrock in my living room and ceiling looks beautiful!”</blockquote><cite>Linda Johnson<span>Google review · a week ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They made the house look new and fresh again and cleaned up thoroughly after completion.”</blockquote><cite>Leanna Loucks<span>Google review · 5 months ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“He clearly explained the process, arrived on time each day, and meticulously ensured a high-quality finish.”</blockquote><cite>Robert Smith<span>Google review · 2 years ago</span></cite></figure></div></div></section>
 
 
-<div class="marq" aria-hidden="true"><div class="in"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Owasso</span><span>Sapulpa</span><span>Sand Springs</span><span>Jenks</span><span>Coweta</span><span>Claremore</span><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Owasso</span><span>Sapulpa</span><span>Sand Springs</span><span>Jenks</span><span>Coweta</span><span>Claremore</span></div></div>
-<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Owasso</span><span>Sapulpa</span><span>Sand Springs</span><span>Jenks</span><span>Coweta</span><span>Claremore</span></div><p class="note">Not sure if we cover you? Just call.</p></div><div class="rv"><h2>Questions</h2><details><summary>How fast can I get an estimate?</summary><p>Estimates are free, and same-day estimates are available.</p></details><details><summary>Do you offer financing?</summary><p>Yes. Ask about financing options with your free estimate.</p></details></div></section>
+<div class="marq" aria-hidden="true"><div class="in"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Owasso</span><span>Sapulpa</span><span>Sand Springs</span><span>Jenks</span><span>Coweta</span><span>Claremore</span><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Owasso</span><span>Sapulpa</span><span>Sand Springs</span><span>Jenks</span><span>Coweta</span><span>Claremore</span><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Owasso</span><span>Sapulpa</span><span>Sand Springs</span><span>Jenks</span><span>Coweta</span><span>Claremore</span></div></div>
+<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Owasso</span><span>Sapulpa</span><span>Sand Springs</span><span>Jenks</span><span>Coweta</span><span>Claremore</span></div><p class="note">702 S 12th St, Ste A, Broken Arrow, OK 74012 Not sure if we cover you? Just call.</p><div class="map rv"><iframe title="Map to Tulsa Christian Bros Painting" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Tulsa%20Christian%20Bros%20Painting%2C%20702%20S%2012th%20St%2C%20Ste%20A%2C%20Broken%20Arrow%2C%20OK%2074012&z=12&output=embed"></iframe></div></div><div class="rv"><h2>Questions</h2><details><summary>How fast can I get an estimate?</summary><p>Estimates are free, and same-day estimates are available.</p></details><details><summary>Do you offer financing?</summary><p>Yes. Ask about financing options with your free estimate.</p></details></div></section>
 <section class="contact" id="contact"><div class="wrap">
 <div><h2 class="rv">Get your<br><span>free quote</span></h2>
 <a class="big" href="tel:+19182823216">(918) 282-3216</a>
@@ -254,7 +268,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <p class="ok">Got it. On your live site, this request goes straight to your inbox.</p></form>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Tulsa Christian Bros Painting · Tulsa, OK</span><span>© 2026 Tulsa Christian Bros Painting</span></div></footer>
+<footer><div class="wrap fw"><div class="mark" aria-hidden="true">TCB Painters</div></div><div class="wrap"><span>Tulsa Christian Bros Painting · 702 S 12th St, Ste A, Broken Arrow, OK 74012</span><a href="tel:+19182823216" style="color:inherit">(918) 282-3216</a><span>© 2026 Tulsa Christian Bros Painting</span></div></footer>
 <div class="callbar"><a class="btn btn-g" href="tel:+19182823216">Call now</a><a class="btn btn-a" href="#contact">Free quote</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -306,6 +320,7 @@ var mm=gsap.matchMedia();
 mm.add('(min-width:961px)',function(){ScrollTrigger.create({trigger:sig,start:'top top',end:'+=180%',pin:true,scrub:.6,onUpdate:function(s){upd(s.progress)}})});
 mm.add('(max-width:960px)',function(){ScrollTrigger.create({trigger:'.scn',start:'top 85%',end:'bottom 35%',scrub:.6,onUpdate:function(s){upd(s.progress)}})});
 upd(0);
+if(matchMedia('(hover:hover)').matches&&document.querySelector('.svc li[data-img]')){var pk=document.createElement('div');pk.className='peek';pk.innerHTML='<img alt="">';document.body.appendChild(pk);gsap.set(pk,{xPercent:-50,yPercent:-50});var pim=pk.firstChild;var qx=gsap.quickTo(pk,'x',{duration:.45,ease:'power3'}),qy=gsap.quickTo(pk,'y',{duration:.45,ease:'power3'});document.querySelectorAll('.svc li[data-img]').forEach(function(li){li.addEventListener('mouseenter',function(){pim.src=li.dataset.img;pk.classList.add('on')});li.addEventListener('mouseleave',function(){pk.classList.remove('on')});li.addEventListener('mousemove',function(e){qx(e.clientX+170);qy(e.clientY)})})}
 var tr=document.querySelector('.track');
 if(tr)mm.add('(min-width:961px)',function(){var dist=function(){return Math.max(0,tr.scrollWidth-innerWidth)};gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'.work',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:.6,invalidateOnRefresh:true}})});
 })();

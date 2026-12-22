@@ -65,11 +65,19 @@ h3{font-size:25px;line-height:1.1}
 .head2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
 .head2 p{font-size:19px;color:var(--mute2);max-width:470px}
 .svc ul{list-style:none;border-top:2px solid var(--ink)}
-.svc li{display:grid;grid-template-columns:1fr 1.25fr auto;gap:32px;align-items:center;padding:26px 0;border-bottom:1px solid #cfcdc7;transition:padding .3s}
+.svc li{display:grid;grid-template-columns:56px 1fr 1.25fr 48px;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid #cfcdc7;transition:padding .35s,background .35s;position:relative}
+.svc li .n{font:600 14px "Source Sans 3",sans-serif;color:var(--mute2);letter-spacing:.05em}
+.svc li .go{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;text-decoration:none;font-size:20px;box-shadow:inset 0 0 0 1.5px #cfcdc7;transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.svc li:hover .go{background:var(--acc);color:var(--on);box-shadow:none;transform:rotate(-45deg)}
+.svc .more{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px;flex-wrap:wrap}
+.svc .more p{color:var(--mute2);font-size:18px}
+.peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transition:opacity .25s;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.peek img{width:100%;height:100%;object-fit:cover}
+.peek.on{opacity:1}
 .svc li:hover{padding-left:12px}
 .svc li h3{font-size:30px;text-transform:uppercase}
 .svc li p{color:var(--mute2)}
-.svc li a{font:600 15px "Source Sans 3",sans-serif;text-decoration:none;white-space:nowrap;border-bottom:2px solid var(--acc);padding-bottom:2px}
+
 /* signature scene */
 .sig{background:var(--ink);color:#fff;position:relative}
 .sig .inner{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:100px 0}
@@ -108,7 +116,9 @@ h3{font-size:25px;line-height:1.1}
 .quotes{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
 .q{background:#fff;padding:34px 32px;display:flex;flex-direction:column;gap:20px;border-radius:6px;transition:transform .3s}
 .q:hover{transform:translateY(-4px)}
-.q:first-child{background:var(--ink);color:#fff;grid-row:span 2}
+.q:first-child{background:var(--ink);color:#fff;grid-row:span 2;position:relative;overflow:hidden;isolation:isolate}
+.q:first-child .qbg{position:absolute;inset:0;z-index:-1;background:center/cover;opacity:.55}
+.q:first-child .qbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 92%,transparent) 20%,color-mix(in srgb,var(--ink) 55%,transparent) 100%)}
 .q:first-child blockquote{font:800 clamp(26px,2.6vw,34px)/1.18 var(--d),sans-serif}
 .q blockquote{font-size:18px;line-height:1.55}
 .q .st{color:var(--acc2);letter-spacing:3px;font-size:15px}.q:first-child .st{color:var(--acc)}
@@ -127,6 +137,7 @@ h3{font-size:25px;line-height:1.1}
 .towns span{font:500 15px "Source Sans 3",sans-serif;padding:9px 16px;background:#fff;border-radius:40px}
 .towns span:first-child{background:var(--ink);color:var(--acc)}
 .area .note{margin-top:22px;color:var(--mute2)}
+.map{margin-top:26px;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--paper2);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}.map iframe{width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
 details{border-bottom:1px solid #cfcdc7;padding:20px 0}
 details:first-of-type{border-top:2px solid var(--ink);margin-top:30px}
 summary{font:800 22px/1.2 var(--d),sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
@@ -152,6 +163,9 @@ form .btn{justify-content:center}
 .ok{grid-column:1/-1;color:var(--acc);font-weight:600;display:none}
 footer{background:color-mix(in srgb,var(--ink) 85%,#000);color:var(--mute);padding:40px 0 110px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .fw{display:block;margin-bottom:34px;overflow:hidden}
+footer .mark{font:800 clamp(64px,14vw,210px)/.85 var(--d),sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 55%,transparent);white-space:nowrap;letter-spacing:-.02em}
+footer{padding-top:70px!important}
 .callbar{display:none}
 .rv{opacity:1}
 /* recent work: horizontal scroll gallery */
@@ -196,7 +210,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
  .proof div:nth-child(3){border-left:0;padding-left:0}.proof div{border-top:1px solid color-mix(in srgb,var(--on) 22%,transparent)}
  .head2,.area,.contact .wrap,.sig .inner{grid-template-columns:1fr;gap:36px}
  .sig .inner{min-height:0;padding:84px 0}
- .svc li{grid-template-columns:1fr;gap:8px}
+ .svc li{grid-template-columns:40px 1fr 44px;gap:6px 14px}.svc li p{grid-column:2/3}.svc li .go{grid-row:1/3;grid-column:3}
  .quotes{grid-template-columns:1fr}.q:first-child{grid-row:auto}
  .svc,.rev,.team,.area,.contact{padding:84px 0}
 }
@@ -229,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <section class="proof" aria-label="Why Epic"><div class="wrap" style="grid-template-columns:repeat(4,1fr)"><div><b>Since 2017</b>Locally owned by Garrett Boulware and Chris Jensen</div><div><b>Licensed</b>Oklahoma roofing license #80003667</div><div><b><span data-count="1">1</span> day</b>Most full replacements finished in a single day</div><div><b>Military</b>Discount for service members and veterans</div></div></section>
 <section class="svc" id="services"><div class="wrap">
 <div class="head2"><h2 class="rv">What we do</h2><p class="rv">Roof replacements, repairs and storm damage across Tulsa. Free inspections, help with your insurance claim, and a crew that finishes fast.</p></div>
-<ul><li class="rv"><h3>Roof replacement</h3><p>Full tear-off and new roof with premier shingle materials, often done in a single day.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Roof repair</h3><p>Leaks, missing shingles and urgent patching before the next rain.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Storm &amp; insurance claims</h3><p>We inspect the damage and walk you through the insurance process.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Free roof inspections</h3><p>An honest look at your roof, with no pressure and no obligation.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Roof coatings</h3><p>GacoFlex silicone coatings to extend the life of low-slope roofs.</p><a href="#contact">Get a quote</a></li><li class="rv"><h3>Solar</h3><p>Solar panel installation from the same team that knows your roof.</p><a href="#contact">Get a quote</a></li></ul></div></section>
+<ul><li class="rv"><span class="n">01</span><h3>Roof replacement</h3><p>Full tear-off and new roof with premier shingle materials, often done in a single day.</p><a href="#contact" class="go" aria-label="Get a quote for Roof replacement">→</a></li><li class="rv"><span class="n">02</span><h3>Roof repair</h3><p>Leaks, missing shingles and urgent patching before the next rain.</p><a href="#contact" class="go" aria-label="Get a quote for Roof repair">→</a></li><li class="rv"><span class="n">03</span><h3>Storm &amp; insurance claims</h3><p>We inspect the damage and walk you through the insurance process.</p><a href="#contact" class="go" aria-label="Get a quote for Storm &amp; insurance claims">→</a></li><li class="rv"><span class="n">04</span><h3>Free roof inspections</h3><p>An honest look at your roof, with no pressure and no obligation.</p><a href="#contact" class="go" aria-label="Get a quote for Free roof inspections">→</a></li><li class="rv"><span class="n">05</span><h3>Roof coatings</h3><p>GacoFlex silicone coatings to extend the life of low-slope roofs.</p><a href="#contact" class="go" aria-label="Get a quote for Roof coatings">→</a></li><li class="rv"><span class="n">06</span><h3>Solar</h3><p>Solar panel installation from the same team that knows your roof.</p><a href="#contact" class="go" aria-label="Get a quote for Solar">→</a></li></ul><div class="more rv"><p>Not sure what you need? We will take a look and tell you straight.</p><a class="btn btn-a" href="#contact">Get a free quote</a></div></div></section>
 <section class="sig" id="how" data-trade="roof"><div class="wrap inner">
 <div><h2>From first call to new roof</h2><p class="hint">Scroll and watch it go on, row by row.</p><ol class="stp"><li><h3>Free inspection</h3><p>We get on the roof, photograph what we find and walk you through it.</p></li><li><h3>Insurance help</h3><p>If it is storm damage, we help you work with your insurance company.</p></li><li><h3>Install</h3><p>A quick, professional installation by our crew.</p></li><li><h3>Clean-up</h3><p>Debris gone and a final check with you.</p></li></ol><div class="bar"><i></i></div></div>
 <div class="stage"><span class="num" aria-hidden="true">01</span><svg class="scn" viewBox="0 0 600 440" role="img" aria-hidden="true"><line x1="20" y1="400" x2="580" y2="400" class="gnd"/><clipPath id="rc"><path d="M300 58 L560 304 H40 Z"/></clipPath>
@@ -242,8 +256,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What Tulsa<br>is saying</h2><div class="score"><b>4.9</b><span>★★★★★<br>265 reviews on Google</span></div></div><div class="quotes"><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Epic Roofing exceeded my expectation with their excellent crews and work.”</blockquote><cite>Suzy Grooms<span>Google review · 7 months ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They were fast to communicate, kind, explained everything and helped us even file our claim.”</blockquote><cite>Kendra Mark<span>Google review · 4 months ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“He gave us a fast and very fair priced estimate, and the guys got right to work on the repairs.”</blockquote><cite>John Costello<span>Google review · a year ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“He communicated with both me and my insurance company and made the process as simple as possible.”</blockquote><cite>Aubrey Kavanaugh<span>Google review · a year ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They were as quick to get me scheduled and get the work done as possible and their work crew was quick and polite.”</blockquote><cite>Adam Oakley<span>Google review · 2 months ago</span></cite></figure></div></div></section>
 
 
-<div class="marq" aria-hidden="true"><div class="in"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Glenpool</span><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Glenpool</span></div></div>
-<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Glenpool</span></div><p class="note">Not sure if we cover you? Just call.</p></div><div class="rv"><h2>Questions</h2><details><summary>Is the roof inspection free?</summary><p>Yes. Book a free inspection and we will show you exactly what we find.</p></details><details><summary>Do you help with insurance claims?</summary><p>Yes. We help homeowners work with their insurance company on storm damage.</p></details></div></section>
+<div class="marq" aria-hidden="true"><div class="in"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Glenpool</span><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Glenpool</span><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Glenpool</span></div></div>
+<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Broken Arrow</span><span>Bixby</span><span>Jenks</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Glenpool</span></div><p class="note">11047 S Memorial Dr, Tulsa, OK 74133 Not sure if we cover you? Just call.</p><div class="map rv"><iframe title="Map to Epic Roofing &amp; Construction" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Epic%20Roofing%20%26%20Construction%2C%2011047%20S%20Memorial%20Dr%2C%20Tulsa%2C%20OK%2074133&z=12&output=embed"></iframe></div></div><div class="rv"><h2>Questions</h2><details><summary>Is the roof inspection free?</summary><p>Yes. Book a free inspection and we will show you exactly what we find.</p></details><details><summary>Do you help with insurance claims?</summary><p>Yes. We help homeowners work with their insurance company on storm damage.</p></details></div></section>
 <section class="contact" id="contact"><div class="wrap">
 <div><h2 class="rv">Get your<br><span>free quote</span></h2>
 <a class="big" href="tel:+19187710177">(918) 771-0177</a>
@@ -257,7 +271,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <p class="ok">Got it. On your live site, this request goes straight to your inbox.</p></form>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Epic Roofing &amp; Construction · Tulsa, OK</span><span>© 2026 Epic Roofing &amp; Construction</span></div></footer>
+<footer><div class="wrap fw"><div class="mark" aria-hidden="true">Epic</div></div><div class="wrap"><span>Epic Roofing &amp; Construction · 11047 S Memorial Dr, Tulsa, OK 74133</span><a href="tel:+19187710177" style="color:inherit">(918) 771-0177</a><span>© 2026 Epic Roofing &amp; Construction</span></div></footer>
 <div class="callbar"><a class="btn btn-g" href="tel:+19187710177">Call now</a><a class="btn btn-a" href="#contact">Free quote</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -309,6 +323,7 @@ var mm=gsap.matchMedia();
 mm.add('(min-width:961px)',function(){ScrollTrigger.create({trigger:sig,start:'top top',end:'+=180%',pin:true,scrub:.6,onUpdate:function(s){upd(s.progress)}})});
 mm.add('(max-width:960px)',function(){ScrollTrigger.create({trigger:'.scn',start:'top 85%',end:'bottom 35%',scrub:.6,onUpdate:function(s){upd(s.progress)}})});
 upd(0);
+if(matchMedia('(hover:hover)').matches&&document.querySelector('.svc li[data-img]')){var pk=document.createElement('div');pk.className='peek';pk.innerHTML='<img alt="">';document.body.appendChild(pk);gsap.set(pk,{xPercent:-50,yPercent:-50});var pim=pk.firstChild;var qx=gsap.quickTo(pk,'x',{duration:.45,ease:'power3'}),qy=gsap.quickTo(pk,'y',{duration:.45,ease:'power3'});document.querySelectorAll('.svc li[data-img]').forEach(function(li){li.addEventListener('mouseenter',function(){pim.src=li.dataset.img;pk.classList.add('on')});li.addEventListener('mouseleave',function(){pk.classList.remove('on')});li.addEventListener('mousemove',function(e){qx(e.clientX+170);qy(e.clientY)})})}
 var tr=document.querySelector('.track');
 if(tr)mm.add('(min-width:961px)',function(){var dist=function(){return Math.max(0,tr.scrollWidth-innerWidth)};gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'.work',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:.6,invalidateOnRefresh:true}})});
 })();
