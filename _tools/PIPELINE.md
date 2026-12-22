@@ -16,7 +16,7 @@ Target per run: 10-15 new businesses in ONE city. City order: Wichita KS, Oklaho
 - Hero video for roof/auto/paint if no good own hero (URLs in _tools/tulsa18.json).
 
 ## 3. Build + QA + publish
-- `python3 /home/claude/sites/gen6.py <city>.json out` ; QA: `python3 /home/claude/qa/qa.py` (edit OUT path) must print OK for every site.
+- `python3 /home/claude/sites/gen7.py <city>.json out` ; QA: `python3 /home/claude/qa/qa.py` (edit OUT path) must print OK for every site.
 - Copy to repo /home/claude/gh-sites/<slug>/index.html, commit as Gabriel Ruben, push, wait ~2 min, verify live with Firecrawl scrape maxAge 0 (look for 'fitMark').
 
 ## 4. Drafts (Composio GMAIL_CREATE_EMAIL_DRAFT, is_html false, include_signature false)
@@ -39,3 +39,8 @@ Then raw-decode one draft to confirm the link is clean (no google.com/url).
 
 ## 5. Report to Jibi (SendUserMessage): city, count, 3 best links, anything skipped and why.
 Then schedule the next run with send_later for the next morning ~08:15 Europe/Madrid.
+
+## Added Dec 22
+- Real photos first: pull each business's own job photos from its website through the browser (HARV snippet: fetch homepage + gallery/project/about pages, keep images >=600px), look at every one, then set hero/gallery/gallery_caps/quote_img. Never use a photo whose content clashes with the headline (e.g. snow plows on a lawn site).
+- gen7: accordion gallery (4-8 photos), exploded roof scene for roofers, hero cursor depth.
+- After making drafts, label each in Gmail: Label_3 "1. Send first" (best 5), Label_4 "2. Send second", Label_5 "3. Wait". Tell Jibi the tiers.
