@@ -210,12 +210,12 @@ footer{padding-top:70px!important}
 .work.acc figure,.work.acc figure:nth-child(3n+2){width:auto;aspect-ratio:auto;flex:1 1 0;min-width:0;height:100%;cursor:pointer;transition:flex-grow .55s cubic-bezier(.32,.72,0,1)}
 .work.acc .track:not(:hover):not(:focus-within) figure:first-child,.work.acc figure:hover,.work.acc figure:focus-within{flex-grow:5}
 .work.acc figure:hover img{transform:none}
-.work.acc figcaption{color:#fff;font-size:22px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;text-shadow:0 2px 16px rgba(0,0,0,.5);white-space:nowrap}
+.work.acc figcaption{color:#fff;font-size:20px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;white-space:nowrap;background:color-mix(in srgb,var(--ink) 82%,transparent);padding:10px 16px;border-radius:6px;top:18px;bottom:auto;left:18px}
 .work.acc figure::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent);opacity:0;transition:opacity .3s}
 .work.acc .track:not(:hover):not(:focus-within) figure:first-child figcaption,.work.acc figure:hover figcaption,.work.acc figure:focus-within figcaption{opacity:1;transform:none;transition-delay:.15s}
 .work.acc .track:not(:hover):not(:focus-within) figure:first-child::after,.work.acc figure:hover::after,.work.acc figure:focus-within::after{opacity:1}}
 @media (min-width:961px) and (prefers-reduced-motion:reduce){.work.acc figure{transition:none}}
-@media (max-width:960px){.work.acc figcaption{color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}}
+@media (max-width:960px){.work.acc figcaption{color:#fff;font-size:18px;background:color-mix(in srgb,var(--ink) 82%,transparent);padding:8px 14px;border-radius:6px;top:14px;bottom:auto;left:14px}}
 @media (max-width:960px){.spot .wrap{grid-template-columns:1fr;gap:36px}.work{padding-top:84px}.track{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:18px;padding:0 18px 84px}.track figure{scroll-snap-align:start}.spot{padding:84px 0}}
 
 @media (max-width:960px){
