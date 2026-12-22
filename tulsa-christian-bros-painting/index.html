@@ -96,6 +96,14 @@ h3{font-size:25px;line-height:1.1}
 .scn .deck{fill:#00000040}.scn .edge{fill:none;stroke:var(--acc);stroke-width:5;stroke-linejoin:round}
 .scn .sh{fill:#5a5c63;stroke:var(--ink);stroke-width:2.5}.scn .row:nth-child(odd) .sh{fill:#4c4e55}.scn .chim{fill:#6b5a52}.scn .deck{fill:#2b2c30}
 .scn .tab{stroke:var(--ink);stroke-width:2.5}
+.scn .lyr{stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+.scn .dk{fill:#c49a63}.scn .dkl{fill:#9c7646}.scn .dkr{fill:#86643a}
+.scn .lb{fill:#3a3d44}.scn .lbl{fill:#2a2c31}.scn .lbr{fill:#23252a}
+.scn .ul{fill:#d9dde2}.scn .ull{fill:#aeb3ba}.scn .ulr{fill:#979ca3}
+.scn .de{fill:color-mix(in srgb,var(--acc) 30%,#9aa0a6)}.scn .del{fill:#7c8187}.scn .der{fill:#6b7076}
+.scn .shg{fill:#55585f}.scn .shgl{fill:#3c3e44}.scn .shgr{fill:#33353a}.scn .course{stroke:#3a3c42;stroke-width:1.6}
+.scn .rc{fill:#46484e}.scn .rcs{fill:#2e3034}
+.sig[data-trade=roof] .stage .num{top:auto;bottom:-24px}.scn .lead{stroke:var(--acc);stroke-width:2}.scn .ltx{font:600 17px "Source Sans 3",sans-serif;fill:#fff}.scn .fin{fill:var(--acc);font-size:19px;opacity:0}
 .scn .pick{fill:#e9e5dc;stroke:var(--ink);stroke-width:2}.scn .rail{stroke:var(--acc);stroke-width:12;fill:none}.scn .post{fill:var(--acc)}
 .scn .lawnbase{fill:#2f5a2a}.scn .s0{fill:#4f8a3c}.scn .s1{fill:#64a04a}.scn .mbody{fill:var(--acc)}.scn .whl{fill:#111}.scn .handle{stroke:#ddd;stroke-width:5;stroke-linecap:round;fill:none}
 .scn .trunk{fill:#5a4030}.scn .leaf{fill:#3f7b35}
@@ -198,6 +206,16 @@ footer{padding-top:70px!important}
 .marq .in span::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-left:46px;vertical-align:middle}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marq .in{animation:none}}
+@media (min-width:961px){.work.acc{padding-bottom:110px}.work.acc .track{padding:0;width:min(1180px,calc(100% - 48px));margin:0 auto;height:min(560px,62vh);gap:12px}
+.work.acc figure,.work.acc figure:nth-child(3n+2){width:auto;aspect-ratio:auto;flex:1 1 0;min-width:0;height:100%;cursor:pointer;transition:flex-grow .55s cubic-bezier(.32,.72,0,1)}
+.work.acc .track:not(:hover):not(:focus-within) figure:first-child,.work.acc figure:hover,.work.acc figure:focus-within{flex-grow:5}
+.work.acc figure:hover img{transform:none}
+.work.acc figcaption{color:#fff;font-size:22px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;text-shadow:0 2px 16px rgba(0,0,0,.5);white-space:nowrap}
+.work.acc figure::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent);opacity:0;transition:opacity .3s}
+.work.acc .track:not(:hover):not(:focus-within) figure:first-child figcaption,.work.acc figure:hover figcaption,.work.acc figure:focus-within figcaption{opacity:1;transform:none;transition-delay:.15s}
+.work.acc .track:not(:hover):not(:focus-within) figure:first-child::after,.work.acc figure:hover::after,.work.acc figure:focus-within::after{opacity:1}}
+@media (min-width:961px) and (prefers-reduced-motion:reduce){.work.acc figure{transition:none}}
+@media (max-width:960px){.work.acc figcaption{color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}}
 @media (max-width:960px){.spot .wrap{grid-template-columns:1fr;gap:36px}.work{padding-top:84px}.track{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:18px;padding:0 18px 84px}.track figure{scroll-snap-align:start}.spot{padding:84px 0}}
 
 @media (max-width:960px){
@@ -249,7 +267,7 @@ footer{padding-top:70px!important}
 <div class="stage"><span class="num" aria-hidden="true">01</span><svg class="scn" viewBox="0 0 600 440" role="img" aria-hidden="true"><rect x="60" y="80" width="480" height="300" class="oldwall"/><rect class="stripe2" data-i="0" x="60" y="80" width="80" height="300"/><rect class="stripe2" data-i="1" x="140" y="80" width="80" height="300"/><rect class="stripe2" data-i="2" x="220" y="80" width="80" height="300"/><rect class="stripe2" data-i="3" x="300" y="80" width="80" height="300"/><rect class="stripe2" data-i="4" x="380" y="80" width="80" height="300"/><rect class="stripe2" data-i="5" x="460" y="80" width="80" height="300"/><rect x="60" y="80" width="480" height="300" class="frame"/>
 <g class="roller"><rect x="-38" y="-14" width="76" height="28" rx="12" class="rhead"/><path d="M0 14 V60" class="handle"/></g><line x1="20" y1="400" x2="580" y2="400" class="gnd"/></svg></div>
 </div></section>
-<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real jobs by our crew, right here around Tulsa.</p></div><div class="track"><figure><img src="https://tcbpainters.com/wp-content/uploads/2025/11/Tulsa-Christian-Brothers-Painting-Work-1.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/01/Tulsa-Privacy-Fence-Contractors-Before.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/01/Tulsa-Garage-Door-Painting-Before.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure><img src="https://tcbpainters.com/wp-content/uploads/2026/02/Top-Rated-Interior-Painters-in-Tulsa-1.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure></div></section>
+<section class="work acc" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">Real jobs by our crew, right here around Tulsa.</p></div><div class="track"><figure tabindex="0"><img src="https://tcbpainters.com/wp-content/uploads/2025/11/Tulsa-Christian-Brothers-Painting-Work-1.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure tabindex="0"><img src="https://tcbpainters.com/wp-content/uploads/2026/01/Tulsa-Privacy-Fence-Contractors-Before.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure tabindex="0"><img src="https://tcbpainters.com/wp-content/uploads/2026/01/Tulsa-Garage-Door-Painting-Before.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure><figure tabindex="0"><img src="https://tcbpainters.com/wp-content/uploads/2026/02/Top-Rated-Interior-Painters-in-Tulsa-1.webp" alt="Recent TCB Painters project" loading="lazy" onerror="this.parentNode.remove()"></figure></div></section>
 <section class="rev" id="reviews"><div class="wrap"><div class="head3"><h2 class="rv">What Tulsa<br>is saying</h2><div class="score"><b>4.6</b><span>out of 5<br>544 reviews on Google</span></div></div><div class="quotes"><figure class="q rv"><div class="qbg" style="background-image:url(https://tcbpainters.com/wp-content/uploads/2025/11/Tulsa-Christian-Brothers-Painting-Work-1.webp)"></div><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“The crew that came to paint were very professional, organized, and communicative.”</blockquote><cite>Jamie Gilbert<span>Google review · 4 months ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“Communication with our project manager was great and the workmanship was excellent.”</blockquote><cite>Steve Dodge<span>Google review · a month ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“My patio looks new and the repaired sheetrock in my living room and ceiling looks beautiful!”</blockquote><cite>Linda Johnson<span>Google review · a week ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“They made the house look new and fresh again and cleaned up thoroughly after completion.”</blockquote><cite>Leanna Loucks<span>Google review · 5 months ago</span></cite></figure><figure class="q rv"><div class="st" aria-label="5-star review">★★★★★</div><blockquote>“He clearly explained the process, arrived on time each day, and meticulously ensured a high-quality finish.”</blockquote><cite>Robert Smith<span>Google review · 2 years ago</span></cite></figure></div></div></section>
 
 
@@ -280,18 +298,22 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var top=document.querySelector('.top');
 function nav(){top.classList.toggle('solid',scrollY>40)}nav();addEventListener('scroll',nav,{passive:true});
 document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();f.querySelector('.ok').style.display='block'})});
-if(reduce||!window.gsap){document.querySelectorAll('.stp li').forEach(function(l){l.classList.add('on')});return}
+if(reduce||!window.gsap){document.querySelectorAll('.stp li').forEach(function(l){l.classList.add('on')});document.querySelectorAll('.scn .lab').forEach(function(l){l.style.opacity=0});var f=document.querySelector('.scn .fin');if(f)f.style.opacity=1;return}
 gsap.registerPlugin(ScrollTrigger);
 if(window.Lenis){var lenis=new Lenis({lerp:.11});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})})}
 /* hero entrance: the one orchestrated load moment */
+var hov=matchMedia('(hover:hover)').matches;if(hov){var hb0=document.querySelector('.hero .bg');if(hb0)hb0.style.animation='none'}
 var tl=gsap.timeline({defaults:{ease:'power3.out'}});
-tl.from('.hero .bg',{scale:1.15,duration:2.2,ease:'power2.out'},0)
+tl.fromTo('.hero .bg',{scale:1.15},{scale:hov?1.04:1,duration:2.2,ease:'power2.out'},0)
   .from('.where',{y:20,opacity:0,duration:.7},.15)
   .from('.hero h1 .ln>span',{yPercent:110,duration:1,stagger:.09},.2)
   .from('.hero .lede, .hero .ctas',{y:24,opacity:0,duration:.8,stagger:.1},.6)
   .from('.badge',{y:40,opacity:0,rotate:-3,duration:.9,ease:'back.out(1.6)'},.9);
 gsap.to('.hero .bg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+/* hero depth: photo drifts a few px with the cursor */
+if(matchMedia('(hover:hover)').matches){var hb=document.querySelector('.hero .bg'),he=document.querySelector('.hero');gsap.set(hb,{transformPerspective:1400});var hx=gsap.quickTo(hb,'x',{duration:1.2,ease:'power3'}),hy=gsap.quickTo(hb,'y',{duration:1.2,ease:'power3'}),hr=gsap.quickTo(hb,'rotationY',{duration:1.2,ease:'power3'});
+ he.addEventListener('mousemove',function(e){var nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;hx(-nx*18);hy(-ny*12);hr(nx*1.6)});he.addEventListener('mouseleave',function(){hx(0);hy(0);hr(0)})}
 /* magnetic buttons */
 if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.btn').forEach(function(b){
  b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});
@@ -305,7 +327,7 @@ gsap.utils.toArray('.rv').forEach(function(el){gsap.from(el,{y:40,opacity:0,dura
 var sig=document.querySelector('.sig'),steps=gsap.utils.toArray('.stp li'),bar=document.querySelector('.bar i');
 var st=gsap.timeline({paused:true,defaults:{ease:'none'}});
 var T=sig.dataset.trade;
-if(T==='roof'){var rows=gsap.utils.toArray('.scn .row');rows.reverse();st.from(rows,{y:-90,opacity:0,duration:1,stagger:.55,ease:'power2.out'})}
+if(T==='roof'){var ly=gsap.utils.toArray('.scn .ly');ly.forEach(function(g,i){gsap.set(g,{y:-i*40});gsap.set(g.querySelector('.lab'),{opacity:1})});ly.forEach(function(g,i){if(i){st.to(g,{y:0,duration:1,ease:'power2.inOut'},i*.85);st.to(ly[i-1].querySelector('.lab'),{opacity:0,duration:.3},i*.85+.7)}});st.to(ly[ly.length-1].querySelector('.lab'),{opacity:0,duration:.4},'>').to('.scn .fin',{opacity:1,duration:.6},'<')}
 else if(T==='fence'){st.from('.pk',{scaleY:0,transformOrigin:'50% 100%',duration:1,stagger:.5}).from('.rail',{opacity:0,duration:1},'-=1')}
 else if(T==='lawn'||T==='landscape'){var s=gsap.utils.toArray('.stripe');st.set('.mower',{x:40,y:166});
  s.forEach(function(r,i){var l=i%2==0,y=166+i*31;st.fromTo(r,{scaleX:0,transformOrigin:l?'0 50%':'100% 50%'},{scaleX:1,duration:1},i).fromTo('.mower',{x:l?40:600,y:y,scaleX:l?1:-1},{x:l?600:40,duration:1},i)});
@@ -322,7 +344,7 @@ mm.add('(min-width:961px)',function(){ScrollTrigger.create({trigger:sig,start:'t
 mm.add('(max-width:960px)',function(){ScrollTrigger.create({trigger:'.scn',start:'top 85%',end:'bottom 35%',scrub:.6,onUpdate:function(s){upd(s.progress)}})});
 upd(0);
 if(matchMedia('(hover:hover)').matches&&document.querySelector('.svc li[data-img]')){var pk=document.createElement('div');pk.className='peek';pk.innerHTML='<img alt="">';document.body.appendChild(pk);gsap.set(pk,{xPercent:-50,yPercent:-50});var pim=pk.firstChild;var qx=gsap.quickTo(pk,'x',{duration:.45,ease:'power3'}),qy=gsap.quickTo(pk,'y',{duration:.45,ease:'power3'});document.querySelectorAll('.svc li[data-img]').forEach(function(li){li.addEventListener('mouseenter',function(){pim.src=li.dataset.img;pk.classList.add('on')});li.addEventListener('mouseleave',function(){pk.classList.remove('on')});li.addEventListener('mousemove',function(e){qx(e.clientX+170);qy(e.clientY)})})}
-var tr=document.querySelector('.track');
+var tr=document.querySelector('.work:not(.acc) .track');
 if(tr)mm.add('(min-width:961px)',function(){var dist=function(){return Math.max(0,tr.scrollWidth-innerWidth)};gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'.work',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:.6,invalidateOnRefresh:true}})});
 })();
 </script>

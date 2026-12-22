@@ -559,7 +559,7 @@ def page(d):
     work = ''
     if len(d.get('gallery') or []) >= 4:
         caps = d.get('gallery_caps') or []
-        acc_ = 5 <= len(d['gallery']) <= 8 and not d.get('gallery_fit')
+        acc_ = 4 <= len(d['gallery']) <= 8 and not d.get('gallery_fit')
         figs = ''.join(f'<figure{" class=\"fit\"" if d.get("gallery_fit") else ""}{" tabindex=\"0\"" if acc_ else ""}><img src="{E(u)}" alt="{E(caps[i] if i < len(caps) else "Recent " + d["short"] + " project")}" loading="lazy" onerror="this.parentNode.remove()">{"<figcaption>" + E(caps[i]) + "</figcaption>" if i < len(caps) else ""}</figure>' for i, u in enumerate(d['gallery']))
         work = f'<section class="work{" acc" if acc_ else ""}" id="work"><div class="wrap head2"><h2 class="rv">{E(d.get("gallery_title") or "Recent work")}</h2><p class="rv">{E(d.get("work_sub") or "Real jobs by our crew, right here around " + d["city"].split(",")[0] + ".")}</p></div><div class="track">{figs}</div></section>'
     awards = ''
