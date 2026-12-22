@@ -164,7 +164,7 @@ form .btn{justify-content:center}
 footer{background:color-mix(in srgb,var(--ink) 85%,#000);color:var(--mute);padding:40px 0 110px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 footer .fw{display:block;margin-bottom:34px;overflow:hidden}
-footer .mark{font:700 clamp(64px,14vw,210px)/.85 var(--d),sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 55%,transparent);white-space:nowrap;letter-spacing:-.02em}
+footer .mark{font:700 clamp(64px,14vw,210px)/.85 var(--d),sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 55%,transparent);white-space:nowrap;letter-spacing:-.02em;display:inline-block}
 footer{padding-top:70px!important}
 .callbar{display:none}
 .rv{opacity:1}
@@ -257,7 +257,7 @@ footer{padding-top:70px!important}
 <section class="spot"><div class="wrap"><img class="pic rv" src="https://images.squarespace-cdn.com/content/v1/61852eb985eb90624db829e7/d10620af-6e85-4eb2-862f-a1c51ef57bbf/7290472019980090877.JPG" alt="The Level 5 Electric crew" loading="lazy" onerror="this.closest(&quot;.wrap&quot;).style.gridTemplateColumns=&quot;1fr&quot;;this.remove()"><div class="rv"><span class="tag">The crew</span><blockquote>“You can tell they really care about doing the job right, not just rushing through it.”</blockquote><p class="who">Saul Antonio Gutierrez<span>Google review</span></p></div></div></section>
 
 
-<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Surrounding communities</span><span>Oklahoma</span><span>Arkansas</span></div><p class="note">20 N Urbana Ave., Tulsa, OK 74115 Not sure if we cover you? Just call.</p><div class="map rv"><iframe title="Map to Level 5 Electric" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Level%205%20Electric%2C%2020%20N%20Urbana%20Ave.%2C%20Tulsa%2C%20OK%2074115&z=12&output=embed"></iframe></div></div><div class="rv"><h2>Questions</h2><details><summary>Are you licensed and insured?</summary><p>Yes. Level 5 Electric is licensed and insured.</p></details><details><summary>Do you do residential and commercial work?</summary><p>Both, plus work for contractors and new construction.</p></details><details><summary>Do you give free estimates?</summary><p>Yes. Request a free estimate and we will get back to you.</p></details></div></section>
+<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Surrounding communities</span><span>Oklahoma</span><span>Arkansas</span></div><p class="note"><b>20 N Urbana Ave., Tulsa, OK 74115</b><br>Not sure if we cover you? Just call.</p><div class="map rv"><iframe title="Map to Level 5 Electric" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Level%205%20Electric%2C%2020%20N%20Urbana%20Ave.%2C%20Tulsa%2C%20OK%2074115&z=12&output=embed"></iframe></div></div><div class="rv"><h2>Questions</h2><details><summary>Are you licensed and insured?</summary><p>Yes. Level 5 Electric is licensed and insured.</p></details><details><summary>Do you do residential and commercial work?</summary><p>Both, plus work for contractors and new construction.</p></details><details><summary>Do you give free estimates?</summary><p>Yes. Request a free estimate and we will get back to you.</p></details></div></section>
 <section class="contact" id="contact"><div class="wrap">
 <div><h2 class="rv">Get your<br><span>free quote</span></h2>
 <a class="big" href="tel:+15398672249">539-867-2249</a>
@@ -278,6 +278,7 @@ footer{padding-top:70px!important}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){
+function fitMark(){var m=document.querySelector('footer .mark');if(!m)return;m.style.fontSize='210px';var w=m.parentNode.clientWidth;var k=w/m.scrollWidth;m.style.fontSize=Math.min(210,Math.floor(210*k*0.98))+'px'}fitMark();addEventListener('resize',fitMark);if(document.fonts)document.fonts.ready.then(fitMark);
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var top=document.querySelector('.top');
 function nav(){top.classList.toggle('solid',scrollY>40)}nav();addEventListener('scroll',nav,{passive:true});

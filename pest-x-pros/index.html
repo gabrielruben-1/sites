@@ -164,7 +164,7 @@ form .btn{justify-content:center}
 footer{background:color-mix(in srgb,var(--ink) 85%,#000);color:var(--mute);padding:40px 0 110px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 footer .fw{display:block;margin-bottom:34px;overflow:hidden}
-footer .mark{font:900 clamp(64px,14vw,210px)/.85 var(--d),sans-serif;;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 55%,transparent);white-space:nowrap;letter-spacing:-.02em}
+footer .mark{font:900 clamp(64px,14vw,210px)/.85 var(--d),sans-serif;;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 55%,transparent);white-space:nowrap;letter-spacing:-.02em;display:inline-block}
 footer{padding-top:70px!important}
 .callbar{display:none}
 .rv{opacity:1}
@@ -254,7 +254,7 @@ footer{padding-top:70px!important}
 <section class="spot"><div class="wrap"><img class="pic rv" src="https://www.pestxpros.com/bryce_bower.jpg" alt="Bryce Bower" loading="lazy" onerror="this.closest(&quot;.wrap&quot;).style.gridTemplateColumns=&quot;1fr&quot;;this.remove()"><div class="rv"><span class="tag">Meet the owner</span><blockquote>“Bryce was professional, showed up on time, explained exactly what he was treating, and took the time to answer all of my questions.”</blockquote><p class="who">Laura Mack<span>Google review · about Bryce Bower, owner</span></p></div></div></section>
 
 <div class="marq" aria-hidden="true"><div class="in"><span>Tulsa</span><span>Broken Arrow</span><span>Jenks</span><span>Bixby</span><span>Owasso</span><span>Sand Springs</span><span>Tulsa</span><span>Broken Arrow</span><span>Jenks</span><span>Bixby</span><span>Owasso</span><span>Sand Springs</span><span>Tulsa</span><span>Broken Arrow</span><span>Jenks</span><span>Bixby</span><span>Owasso</span><span>Sand Springs</span></div></div>
-<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Broken Arrow</span><span>Jenks</span><span>Bixby</span><span>Owasso</span><span>Sand Springs</span></div><p class="note">5401 South Harvard Ave, Tulsa, OK 74135 Not sure if we cover you? Just call.</p><div class="map rv"><iframe title="Map to Pest X Pros" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pest%20X%20Pros%2C%205401%20South%20Harvard%20Ave%2C%20Tulsa%2C%20OK%2074135&z=12&output=embed"></iframe></div></div><div class="rv"><h2>Questions</h2><details><summary>Do I have to sign up for a plan?</summary><p>No. Choose a one-time treatment or an ongoing plan.</p></details><details><summary>Do you treat termites?</summary><p>Yes, with advanced detection and warrantied protection.</p></details><details><summary>Do you work with businesses?</summary><p>Yes. Residential, commercial and multi-family properties.</p></details></div></section>
+<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Broken Arrow</span><span>Jenks</span><span>Bixby</span><span>Owasso</span><span>Sand Springs</span></div><p class="note"><b>5401 South Harvard Ave, Tulsa, OK 74135</b><br>Not sure if we cover you? Just call.</p><div class="map rv"><iframe title="Map to Pest X Pros" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pest%20X%20Pros%2C%205401%20South%20Harvard%20Ave%2C%20Tulsa%2C%20OK%2074135&z=12&output=embed"></iframe></div></div><div class="rv"><h2>Questions</h2><details><summary>Do I have to sign up for a plan?</summary><p>No. Choose a one-time treatment or an ongoing plan.</p></details><details><summary>Do you treat termites?</summary><p>Yes, with advanced detection and warrantied protection.</p></details><details><summary>Do you work with businesses?</summary><p>Yes. Residential, commercial and multi-family properties.</p></details></div></section>
 <section class="contact" id="contact"><div class="wrap">
 <div><h2 class="rv">Get your<br><span>free quote</span></h2>
 <a class="big" href="tel:+19182365567">(918) 236-5567</a>
@@ -275,6 +275,7 @@ footer{padding-top:70px!important}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){
+function fitMark(){var m=document.querySelector('footer .mark');if(!m)return;m.style.fontSize='210px';var w=m.parentNode.clientWidth;var k=w/m.scrollWidth;m.style.fontSize=Math.min(210,Math.floor(210*k*0.98))+'px'}fitMark();addEventListener('resize',fitMark);if(document.fonts)document.fonts.ready.then(fitMark);
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var top=document.querySelector('.top');
 function nav(){top.classList.toggle('solid',scrollY>40)}nav();addEventListener('scroll',nav,{passive:true});

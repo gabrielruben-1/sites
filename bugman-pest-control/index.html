@@ -164,7 +164,7 @@ form .btn{justify-content:center}
 footer{background:color-mix(in srgb,var(--ink) 85%,#000);color:var(--mute);padding:40px 0 110px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 footer .fw{display:block;margin-bottom:34px;overflow:hidden}
-footer .mark{font:900 clamp(64px,14vw,210px)/.85 var(--d),sans-serif;;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 55%,transparent);white-space:nowrap;letter-spacing:-.02em}
+footer .mark{font:900 clamp(64px,14vw,210px)/.85 var(--d),sans-serif;;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 55%,transparent);white-space:nowrap;letter-spacing:-.02em;display:inline-block}
 footer{padding-top:70px!important}
 .callbar{display:none}
 .rv{opacity:1}
@@ -254,7 +254,7 @@ footer{padding-top:70px!important}
 
 
 <div class="marq" aria-hidden="true"><div class="in"><span>Tulsa</span><span>Broken Arrow</span><span>Coweta</span><span>Jenks</span><span>Bixby</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Tulsa</span><span>Broken Arrow</span><span>Coweta</span><span>Jenks</span><span>Bixby</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span><span>Tulsa</span><span>Broken Arrow</span><span>Coweta</span><span>Jenks</span><span>Bixby</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span></div></div>
-<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Broken Arrow</span><span>Coweta</span><span>Jenks</span><span>Bixby</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span></div><p class="note">10306 E 52nd St, Tulsa, OK 74146 Not sure if we cover you? Just call.</p><div class="map rv"><iframe title="Map to Bugman Pest Control" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Bugman%20Pest%20Control%2C%2010306%20E%2052nd%20St%2C%20Tulsa%2C%20OK%2074146&z=12&output=embed"></iframe></div></div><div class="rv"><h2>Questions</h2><details><summary>Do I have to sign a contract?</summary><p>No. Our treatments come without locking you into a contract.</p></details><details><summary>How long have you been doing this?</summary><p>Over 40 years of trusted service. We have been family-owned since 1984.</p></details></div></section>
+<section class="wrap area"><div class="rv"><h2>Where we work</h2><div class="towns"><span>Tulsa</span><span>Broken Arrow</span><span>Coweta</span><span>Jenks</span><span>Bixby</span><span>Owasso</span><span>Sand Springs</span><span>Sapulpa</span></div><p class="note"><b>10306 E 52nd St, Tulsa, OK 74146</b><br>Not sure if we cover you? Just call.</p><div class="map rv"><iframe title="Map to Bugman Pest Control" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Bugman%20Pest%20Control%2C%2010306%20E%2052nd%20St%2C%20Tulsa%2C%20OK%2074146&z=12&output=embed"></iframe></div></div><div class="rv"><h2>Questions</h2><details><summary>Do I have to sign a contract?</summary><p>No. Our treatments come without locking you into a contract.</p></details><details><summary>How long have you been doing this?</summary><p>Over 40 years of trusted service. We have been family-owned since 1984.</p></details></div></section>
 <section class="contact" id="contact"><div class="wrap">
 <div><h2 class="rv">Get your<br><span>free quote</span></h2>
 <a class="big" href="tel:+19182585948">918-258-5948</a>
@@ -275,6 +275,7 @@ footer{padding-top:70px!important}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){
+function fitMark(){var m=document.querySelector('footer .mark');if(!m)return;m.style.fontSize='210px';var w=m.parentNode.clientWidth;var k=w/m.scrollWidth;m.style.fontSize=Math.min(210,Math.floor(210*k*0.98))+'px'}fitMark();addEventListener('resize',fitMark);if(document.fonts)document.fonts.ready.then(fitMark);
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var top=document.querySelector('.top');
 function nav(){top.classList.toggle('solid',scrollY>40)}nav();addEventListener('scroll',nav,{passive:true});

@@ -310,7 +310,7 @@ form .btn{justify-content:center}
 footer{background:color-mix(in srgb,var(--ink) 85%%,#000);color:var(--mute);padding:40px 0 110px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 footer .fw{display:block;margin-bottom:34px;overflow:hidden}
-footer .mark{font:%(dw)s clamp(64px,14vw,210px)/.85 var(--d),sans-serif;%(tt)s;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 55%%,transparent);white-space:nowrap;letter-spacing:-.02em}
+footer .mark{font:%(dw)s clamp(64px,14vw,210px)/.85 var(--d),sans-serif;%(tt)s;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 55%%,transparent);white-space:nowrap;letter-spacing:-.02em;display:inline-block}
 footer{padding-top:70px!important}
 .callbar{display:none}
 .rv{opacity:1}
@@ -373,6 +373,7 @@ footer{padding-top:70px!important}
 
 JS = r"""
 (function(){
+function fitMark(){var m=document.querySelector('footer .mark');if(!m)return;m.style.fontSize='210px';var w=m.parentNode.clientWidth;var k=w/m.scrollWidth;m.style.fontSize=Math.min(210,Math.floor(210*k*0.98))+'px'}fitMark();addEventListener('resize',fitMark);if(document.fonts)document.fonts.ready.then(fitMark);
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var top=document.querySelector('.top');
 function nav(){top.classList.toggle('solid',scrollY>40)}nav();addEventListener('scroll',nav,{passive:true});
@@ -585,7 +586,7 @@ def page(d):
 {spot}
 {team}
 {marq}
-<section class="wrap area"><div class="rv"><h2>Where we work</h2>{'<div class="towns">' + towns + '</div>' if len(d['towns']) >= 3 else ''}<p class="note">{E(maddr) if re.search(r"\d", maddr) and "P.O." not in maddr else "Based in " + E(d["city"]) + "."} Not sure if we cover you? Just {callw.lower()}.</p>{mapf}</div>{faqcol}</section>
+<section class="wrap area"><div class="rv"><h2>Where we work</h2>{'<div class="towns">' + towns + '</div>' if len(d['towns']) >= 3 else ''}<p class="note">{("<b>" + E(maddr) + "</b><br>") if re.search(r"\d", maddr) and "P.O." not in maddr else "Based in " + E(d["city"]) + ". "}Not sure if we cover you? Just {callw.lower()}.</p>{mapf}</div>{faqcol}</section>
 <section class="contact" id="contact"><div class="wrap">
 <div><h2 class="rv">Get your<br><span>free quote</span></h2>
 <a class="big" href="{tel}"{" style=\"font-size:clamp(24px,3vw,36px);overflow-wrap:anywhere\"" if callw=="Email" else ""}>{ph}</a>
