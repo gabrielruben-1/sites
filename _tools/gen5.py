@@ -308,6 +308,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 .track figure:nth-child(3n+2){width:min(380px,62vw);aspect-ratio:3/4}
 .track img{width:100%%;height:100%%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .track figure:hover img{transform:scale(1.05)}
+.track figure.fit{background:#fff;aspect-ratio:4/5;width:min(340px,70vw)}.track figure.fit img{object-fit:contain;padding:34px 30px 64px}
+.track figcaption{position:absolute;left:22px;bottom:18px;font:%(dw)s 24px/1 var(--d),sans-serif;color:var(--ink)}
 /* awards */
 .awards{background:#fff;padding:46px 0;border-bottom:1px solid #e4e2dc}
 .awards .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
@@ -461,7 +463,11 @@ def page(d):
     v = dict(ink=ink, plate=plate, rule=rule, acc=acc, acc2=acc2, on=on(acc), dfont=dfont, dw=dw, tt=tt, hero=hero,
              mob='48px' if up else '44px')
     css = CSS % v
-    tel = re.sub(r'\D', '', d['phone']); tel = '+1'+tel[-10:]
+    digits = re.sub(r'\D', '', d.get('phone') or '')
+    if len(digits) >= 10:
+        tel = 'tel:+1'+digits[-10:]; ph = E(d['phone']); callw = 'Call'; contact_lbl = 'Call us'
+    else:
+        tel = 'mailto:'+(d.get('email') or ''); ph = E(d.get('email') or ''); callw = 'Email'; contact_lbl = 'Email us'
     st_t, st_s, steps = STEPS[t]
     steps = d.get('steps') or steps
     if d.get('logo'):
@@ -471,7 +477,7 @@ def page(d):
     else:
         logo = f'<span class="lt">{E(d["short"])}</span>'
     city = d['city'].split(',')[0]
-    nav = '<a href="#services">Services</a>' + ('<a href="#work">Our work</a>' if len(d.get('gallery') or []) >= 4 else '') + '<a href="#how">How it works</a>' + ('<a href="#reviews">Reviews</a>' if d.get('quotes') else '') + ('<a href="#team">Team</a>' if d.get('team') else '') + '<a href="#contact">Contact</a>'
+    nav = '<a href="#services">Services</a>' + (f'<a href="#work">{"Our work" if not d.get("gallery_title") else "What we treat"}</a>' if len(d.get('gallery') or []) >= 4 else '') + '<a href="#how">How it works</a>' + ('<a href="#reviews">Reviews</a>' if d.get('quotes') else '') + ('<a href="#team">Team</a>' if d.get('team') else '') + '<a href="#contact">Contact</a>'
     rating = d.get('rating'); rn = d.get('reviews_n') or 0
     if rating: rating = f'{float(rating):.1f}'
     badge = ''
@@ -495,8 +501,9 @@ def page(d):
     marq = f'<div class="marq" aria-hidden="true"><div class="in">{mq}{mq}</div></div>'
     work = ''
     if len(d.get('gallery') or []) >= 4:
-        figs = ''.join(f'<figure><img src="{E(u)}" alt="Recent {E(d["short"])} project" loading="lazy" onerror="this.parentNode.remove()"></figure>' for u in d['gallery'])
-        work = f'<section class="work" id="work"><div class="wrap head2"><h2 class="rv">Recent work</h2><p class="rv">{E(d.get("work_sub") or "Real jobs by our crew, right here around " + d["city"].split(",")[0] + ".")}</p></div><div class="track">{figs}</div></section>'
+        caps = d.get('gallery_caps') or []
+        figs = ''.join(f'<figure{" class=\"fit\"" if d.get("gallery_fit") else ""}><img src="{E(u)}" alt="{E(caps[i] if i < len(caps) else "Recent " + d["short"] + " project")}" loading="lazy" onerror="this.parentNode.remove()">{"<figcaption>" + E(caps[i]) + "</figcaption>" if i < len(caps) else ""}</figure>' for i, u in enumerate(d['gallery']))
+        work = f'<section class="work" id="work"><div class="wrap head2"><h2 class="rv">{E(d.get("gallery_title") or "Recent work")}</h2><p class="rv">{E(d.get("work_sub") or "Real jobs by our crew, right here around " + d["city"].split(",")[0] + ".")}</p></div><div class="track">{figs}</div></section>'
     awards = ''
     if d.get('awards'):
         ims = ''.join(f'<img src="{E(u)}" alt="{E(a)}" loading="lazy" onerror="this.remove()">' for u, a in d['awards'])
@@ -513,7 +520,7 @@ def page(d):
     faq = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in d.get('faq', []))
     faqcol = f'<div class="rv"><h2>Questions</h2>{faq}</div>' if faq else ''
     opts = ''.join(f'<option>{E(a)}</option>' for a, _ in d['services']) + '<option>Something else</option>'
-    email = f' Or email <a href="mailto:{E(d["email"])}" style="color:#fff">{E(d["email"])}</a>.' if d.get('email') else ''
+    email = f' Or email <a href="mailto:{E(d["email"])}" style="color:#fff">{E(d["email"])}</a>.' if d.get('email') and callw == 'Call' else ''
     hours = f'<p style="margin-top:10px">{E(d["hours"])}</p>' if d.get('hours') else ''
     addr = f'<div class="offices"><b>{E(d["short"])}</b>{E(d["addr"])}{hours}</div>' if d.get('addr') else ''
     gf = f'https://fonts.googleapis.com/css2?family={spec}&family=Source+Sans+3:wght@400;500;600;700&display=swap'
@@ -531,14 +538,14 @@ def page(d):
 <header class="top"><div class="wrap">
 <a class="logo" href="#" aria-label="{E(d["name"])} home">{logo}</a>
 <nav aria-label="Main">{nav}</nav>
-<a class="tel" href="tel:{tel}"><span>Call us</span>{E(d["phone"])}</a>
+<a class="tel" href="{tel}"><span>{contact_lbl}</span>{ph}</a>
 </div></header>
 <main>
 <section class="hero">{heromedia}<div class="wrap">
 <div><p class="where">{E((d.get("kind") or "").capitalize())} in {E(d["city"])}</p>
 <h1>{headline_lines(d["headline"])}</h1>
 <p class="lede">{E(d["sub"])}</p>
-<div class="ctas"><a class="btn btn-a" href="#contact">Get a free quote</a><a class="btn btn-g" href="tel:{tel}">{PHONE}Call {E(d["phone"])}</a></div></div>
+<div class="ctas"><a class="btn btn-a" href="#contact">Get a free quote</a><a class="btn btn-g" href="{tel}">{(PHONE + "Call " + ph) if callw=="Call" else "Email us"}</a></div></div>
 {badge}
 </div></section>
 {awards}
@@ -558,8 +565,8 @@ def page(d):
 <section class="wrap area"{'' if faq else ' style="grid-template-columns:1fr"'}><div class="rv"><h2>Where we work</h2><div class="towns">{towns}</div><p class="note">Not sure if we cover you? Just call.</p></div>{faqcol}</section>
 <section class="contact" id="contact"><div class="wrap">
 <div><h2 class="rv">Get your<br><span>free quote</span></h2>
-<a class="big" href="tel:{tel}">{E(d["phone"])}</a>
-<p style="color:var(--mute)">Call or send the form and we will get back to you fast.{email}</p>{addr}</div>
+<a class="big" href="{tel}"{" style=\"font-size:clamp(24px,3vw,36px);overflow-wrap:anywhere\"" if callw=="Email" else ""}>{ph}</a>
+<p style="color:var(--mute)">{callw} or send the form and we will get back to you fast.{email}</p>{addr}</div>
 <form class="rv"><h3>Request a quote</h3>
 <label>Name<input required autocomplete="name"></label><label>Phone<input required type="tel" autocomplete="tel"></label>
 <label class="full">Address<input autocomplete="street-address"></label>
@@ -570,7 +577,7 @@ def page(d):
 </div></section>
 </main>
 <footer><div class="wrap"><span>{E(d["name"])} · {E(d["city"])}</span><span>© 2026 {E(d["name"])}</span></div></footer>
-<div class="callbar"><a class="btn btn-g" href="tel:{tel}">Call now</a><a class="btn btn-a" href="#contact">Free quote</a></div>
+<div class="callbar"><a class="btn btn-g" href="{tel}">{callw} now</a><a class="btn btn-a" href="#contact">Free quote</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
