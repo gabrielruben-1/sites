@@ -1,0 +1,509 @@
+[
+ {
+  "slug": "daniels-lawn-wichita",
+  "trade": "landscape",
+  "name": "Daniel's Lawn & Landscaping Service",
+  "short": "Daniel's",
+  "kind": "landscaping company",
+  "city": "Wichita, KS",
+  "headline": "Outdoor spaces built to last.",
+  "sub": "Landscape design, patios, sod, irrigation and lawn care for Wichita homes and new builds, with plants shown against your house before anything goes in the ground.",
+  "phone": "316 253-1782",
+  "email": "danielslandscape316@gmail.com",
+  "addr": "3325 Woodland N, Wichita, KS 67204",
+  "hours": "Mon\u2013Fri 9am\u20135pm",
+  "ink": "#1f2b1c",
+  "acc": "#5f8f3a",
+  "rating": 4.6,
+  "reviews_n": 95,
+  "services": [
+   [
+    "Landscape design",
+    "Designs for existing homes and new builds."
+   ],
+   [
+    "Patios & hardscapes",
+    "Paver patios, walls and poolside hardscape."
+   ],
+   [
+    "Sod installation",
+    "Site prep, grading and fresh sod."
+   ],
+   [
+    "Sprinkler systems",
+    "Irrigation installed and repaired."
+   ],
+   [
+    "Lawn care",
+    "Mowing, trimming and seasonal care."
+   ],
+   [
+    "Trees & shrubs",
+    "Planting, trimming and removal."
+   ]
+  ],
+  "why": [
+   [
+    "Since 2000",
+    "Family-owned in Wichita"
+   ],
+   [
+    "Preview",
+    "See plants against your house first"
+   ],
+   [
+    "New builds",
+    "Whole subdivisions landscaped"
+   ],
+   [
+    "Free quote",
+    "Ask for an estimate"
+   ]
+  ],
+  "towns": [
+   "Wichita"
+  ]
+ },
+ {
+  "slug": "jesus-landscaping-wichita",
+  "trade": "landscape",
+  "name": "Jesus Landscaping LLC",
+  "short": "Jesus Landscaping",
+  "kind": "landscaping company",
+  "city": "Wichita, KS",
+  "headline": "Make your property look finished.",
+  "sub": "Lawn mowing, landscape design, patios, retaining walls, drainage and lighting for Wichita-area homes and businesses, from a family-owned crew.",
+  "phone": "316 708-7236",
+  "email": "jesuslandscaping18@gmail.com",
+  "addr": "2520 E 9th St N, Wichita, KS 67214",
+  "hours": "Free estimates",
+  "ink": "#16261b",
+  "acc": "#3f8f52",
+  "rating": 4.9,
+  "reviews_n": 82,
+  "services": [
+   [
+    "Lawn mowing & gardening",
+    "Regular care that keeps the yard ahead."
+   ],
+   [
+    "Landscape design",
+    "A full plan for the whole property."
+   ],
+   [
+    "Patios & walkways",
+    "Safer, cleaner paths and outdoor rooms."
+   ],
+   [
+    "Retaining walls & steps",
+    "Walls and steps built for Kansas soil."
+   ],
+   [
+    "Drainage solutions",
+    "Fix standing water and soggy spots."
+   ],
+   [
+    "Landscape lighting",
+    "Light the paths, beds and house."
+   ],
+   [
+    "Water features",
+    "Ponds and fountains done right."
+   ]
+  ],
+  "why": [
+   [
+    "7",
+    "Core outdoor services"
+   ],
+   [
+    "Family",
+    "Family-owned and local"
+   ],
+   [
+    "Fast",
+    "Quick estimate response"
+   ],
+   [
+    "9 towns",
+    "Across the Wichita metro"
+   ]
+  ],
+  "towns": [
+   "Wichita",
+   "Andover",
+   "Bel Aire",
+   "Derby",
+   "Haysville",
+   "Maize",
+   "Mulvane",
+   "Park City",
+   "Valley Center"
+  ],
+  "steps": [
+   [
+    "Call or request a quote",
+    "Tell us what you need and where the property is."
+   ],
+   [
+    "We review the property",
+    "Access, grading, turf, beds, hardscape and drainage."
+   ],
+   [
+    "Clear estimate",
+    "You know the price and the plan before work starts."
+   ],
+   [
+    "We do the work",
+    "The crew finishes and leaves the property clean."
+   ]
+  ]
+ },
+ {
+  "slug": "goodman-lawn-wichita",
+  "trade": "lawn",
+  "name": "Goodman Lawn & Landscape",
+  "short": "Goodman",
+  "kind": "lawn and landscape company",
+  "city": "Wichita, KS",
+  "headline": "Lawn care that's handled.",
+  "sub": "Weekly mowing, landscape installs, sod, aeration, hardscapes and Christmas lighting for Wichita homes, HOAs and commercial properties.",
+  "phone": "316 305-1577",
+  "email": "goodmanlawncare1@gmail.com",
+  "addr": "2704 N Beacon Hill Ct, Wichita, KS 67220",
+  "hours": "Residential \u00b7 Commercial \u00b7 HOA",
+  "ink": "#132a18",
+  "acc": "#3e9b4f",
+  "rating": 4.9,
+  "reviews_n": 74,
+  "services": [
+   [
+    "Weekly lawn maintenance",
+    "Mowing, edging and string trimming every week."
+   ],
+   [
+    "Hardscapes",
+    "Patios, retaining walls, fire pits and drainage."
+   ],
+   [
+    "Landscape installation",
+    "Mulch, rock, plants and bed design."
+   ],
+   [
+    "Sod installation",
+    "Grading, soil prep and premium sod."
+   ],
+   [
+    "Aeration & overseeding",
+    "From $150. Thicker turf, less compaction."
+   ],
+   [
+    "Christmas & permanent lighting",
+    "Rooflines, wreaths and year-round lights."
+   ]
+  ],
+  "why": [
+   [
+    "2020",
+    "Founded in Wichita"
+   ],
+   [
+    "4\u20138",
+    "Crew members on multiple crews"
+   ],
+   [
+    "$329",
+    "Full-service plans from, per month"
+   ],
+   [
+    "Snow",
+    "Emergency snow removal"
+   ]
+  ],
+  "towns": [
+   "Wichita"
+  ]
+ },
+ {
+  "slug": "pink-pest-control-wichita",
+  "trade": "pest",
+  "name": "Pink Pest Control LLC",
+  "short": "Pink Pest Control",
+  "kind": "pest control company",
+  "city": "Wichita, KS",
+  "headline": "We protect your home like it's our own.",
+  "sub": "Family-owned pest control in Wichita since 1982: general pest, termites, bed bugs, roaches and mosquitoes, with an odorless treatment that's safe for nursing homes and daycares.",
+  "phone": "316 871-6569",
+  "email": "pinkpestcontrol@yahoo.com",
+  "addr": "7200 W 13th St N, Wichita, KS 67212",
+  "hours": "Call or text",
+  "ink": "#2a1420",
+  "acc": "#e0468a",
+  "rating": 4.7,
+  "reviews_n": 42,
+  "services": [
+   [
+    "General pest control",
+    "Bi-monthly or quarterly service."
+   ],
+   [
+    "Termite services",
+    "Inspection and treatment."
+   ],
+   [
+    "Bed bugs",
+    "Targeted treatment that ends it."
+   ],
+   [
+    "Roaches",
+    "Kitchens, bathrooms and businesses."
+   ],
+   [
+    "Mosquitoes",
+    "Seasonal mosquito program."
+   ],
+   [
+    "Commercial",
+    "Offices, rentals and care homes."
+   ]
+  ],
+  "why": [
+   [
+    "1982",
+    "Family-owned since"
+   ],
+   [
+    "1,200+",
+    "Clients on regular service"
+   ],
+   [
+    "A+",
+    "BBB rating"
+   ],
+   [
+    "Odorless",
+    "Safe for daycares and nursing homes"
+   ]
+  ],
+  "towns": [
+   "Wichita"
+  ]
+ },
+ {
+  "slug": "cutting-edge-lawn-wichita",
+  "trade": "landscape",
+  "name": "Cutting Edge Lawn & Landscape",
+  "short": "Cutting Edge",
+  "kind": "landscape company",
+  "city": "Wichita, KS",
+  "headline": "Not just lawn care. A landscape strategy.",
+  "sub": "Design, installation, maintenance, irrigation, tree trimming and snow removal for Wichita homes and businesses, from a crew that shows up when it says it will.",
+  "phone": "316 390-1443",
+  "email": "office@wichitalawn.com",
+  "addr": "6350 Armstrong Cir, Wichita, KS 67204",
+  "hours": "Mon\u2013Fri 8am\u20135pm",
+  "ink": "#151f16",
+  "acc": "#7bb342",
+  "rating": 4.6,
+  "reviews_n": 57,
+  "services": [
+   [
+    "Landscape design",
+    "Your vision, on time and on budget."
+   ],
+   [
+    "Landscape installation",
+    "Beds, trees and low-maintenance plantings."
+   ],
+   [
+    "Landscape maintenance",
+    "Weeding, pruning and seasonal care."
+   ],
+   [
+    "Lawn care",
+    "Mowing, edging and fertilization."
+   ],
+   [
+    "Sprinklers & irrigation",
+    "Spring startups and fall winterization."
+   ],
+   [
+    "Tree trimming",
+    "Healthy, safe, good-looking trees."
+   ],
+   [
+    "Snow & ice removal",
+    "Commercial and residential."
+   ]
+  ],
+  "why": [
+   [
+    "Since 2014",
+    "Some clients have stayed that long"
+   ],
+   [
+    "Year-round",
+    "One crew for every season"
+   ],
+   [
+    "Budget",
+    "Plans that are easy to budget"
+   ],
+   [
+    "Free quote",
+    "Ask online or call"
+   ]
+  ],
+  "towns": [
+   "Wichita"
+  ]
+ },
+ {
+  "slug": "germadic-pest-wichita",
+  "trade": "pest",
+  "name": "GerMadic Pest Co.",
+  "short": "GerMadic",
+  "kind": "pest control company",
+  "city": "Wichita, KS",
+  "headline": "Pests? Don't get mad. Call GerMadic.",
+  "sub": "Family-owned Wichita pest control since 2016: termites, bed bugs, roaches, spiders, ants, mice and mosquitoes. Kansas certified, licensed and insured.",
+  "phone": "316 444-0003",
+  "email": "sales@germadic.com",
+  "addr": "801 E Douglas Ave Fl 2, Wichita, KS 67202",
+  "hours": "Free estimates",
+  "ink": "#141b24",
+  "acc": "#e0662a",
+  "rating": 4.9,
+  "reviews_n": 58,
+  "services": [
+   [
+    "Termite treatment",
+    "America's #1 termite control product."
+   ],
+   [
+    "Bed bugs",
+    "Treatment that ends the cycle."
+   ],
+   [
+    "Cockroaches",
+    "Kitchens, bathrooms and rentals."
+   ],
+   [
+    "Ants & spiders",
+    "Inside and around the house."
+   ],
+   [
+    "Mice",
+    "Exclusion and control."
+   ],
+   [
+    "Mosquitoes",
+    "Yard treatments for summer."
+   ]
+  ],
+  "why": [
+   [
+    "2016",
+    "Family-owned since"
+   ],
+   [
+    "Certified",
+    "Kansas health-related pest specialist"
+   ],
+   [
+    "Humane",
+    "When possible, effective always"
+   ],
+   [
+    "Budget",
+    "Plans that fit your budget"
+   ]
+  ],
+  "towns": [
+   "Wichita"
+  ]
+ },
+ {
+  "slug": "roth-heating-air-wichita",
+  "trade": "hvac",
+  "name": "Roth Heating & Air",
+  "short": "Roth",
+  "kind": "heating and air company",
+  "city": "Wichita, KS",
+  "headline": "Your one source for home comfort.",
+  "sub": "Furnace and AC repair, replacement and maintenance, air duct cleaning and Mitsubishi ductless for Wichita homes and businesses.",
+  "phone": "316 942-4141",
+  "email": "roth@roth-air.com",
+  "addr": "4141 W Maple St, Wichita, KS 67209",
+  "hours": "Call or text 8\u20135",
+  "ink": "#12202e",
+  "acc": "#d9452b",
+  "rating": 4.8,
+  "reviews_n": 217,
+  "services": [
+   [
+    "Furnace repair & replacement",
+    "Fast fixes and honest replacement quotes."
+   ],
+   [
+    "AC repair & replacement",
+    "Keep the house cool all summer."
+   ],
+   [
+    "Maintenance plans",
+    "Spring AC and fall furnace tune-ups."
+   ],
+   [
+    "Air duct cleaning",
+    "Cleaner air, fewer allergies."
+   ],
+   [
+    "Ductless & geothermal",
+    "Mitsubishi ductless and Bosch geothermal."
+   ],
+   [
+    "Commercial service",
+    "Licensed techs for your business."
+   ]
+  ],
+  "why": [
+   [
+    "4.8",
+    "Stars from 217 Google reviews"
+   ],
+   [
+    "Rheem",
+    "Rheem, Amana and Mitsubishi"
+   ],
+   [
+    "Coupons",
+    "Online specials"
+   ],
+   [
+    "Financing",
+    "Payment options available"
+   ]
+  ],
+  "towns": [
+   "Wichita",
+   "Haysville"
+  ],
+  "quotes": [
+   [
+    "Hired Roth to recently clean my HVAC ducts. OMG, amazing! Professional, personable, attentive to my needs and wants, very thorough and affordable.",
+    "Laurie Olson",
+    "Customer review \u00b7 Wichita"
+   ],
+   [
+    "Great guys! Great Service! Very professional!",
+    "Cheryl David",
+    "Customer review \u00b7 Haysville"
+   ],
+   [
+    "I wouldn't consider any other company.",
+    "Marilyn & Randy Tart",
+    "Customer review \u00b7 Wichita"
+   ]
+  ]
+ }
+]
